@@ -10,8 +10,8 @@
   <style>
     :root {
       --bg-base: #061018;
-      --bg-card: rgba(13, 27, 42, 0.76);
-      --bg-input: rgba(6, 14, 24, 0.82);
+      --bg-card: rgba(13, 27, 42, 0.78);
+      --bg-input: rgba(6, 14, 24, 0.84);
       --border: rgba(255, 255, 255, 0.11);
       --border-hover: rgba(45, 212, 191, 0.52);
       --text: #f8fafc;
@@ -31,7 +31,7 @@
 
     body[data-theme="campus"] {
       --bg-base: #090d1f;
-      --bg-card: rgba(20, 27, 56, 0.78);
+      --bg-card: rgba(20, 27, 56, 0.80);
       --bg-input: rgba(10, 14, 34, 0.85);
       --border: rgba(129, 140, 248, 0.18);
       --border-hover: rgba(56, 189, 248, 0.55);
@@ -49,7 +49,7 @@
 
     body[data-theme="sunset"] {
       --bg-base: #160910;
-      --bg-card: rgba(38, 17, 27, 0.78);
+      --bg-card: rgba(38, 17, 27, 0.80);
       --bg-input: rgba(20, 8, 14, 0.84);
       --border: rgba(255, 228, 214, 0.13);
       --border-hover: rgba(251, 146, 60, 0.55);
@@ -67,7 +67,7 @@
 
     body[data-theme="cyber"] {
       --bg-base: #0b0618;
-      --bg-card: rgba(24, 15, 46, 0.80);
+      --bg-card: rgba(24, 15, 46, 0.82);
       --bg-input: rgba(12, 7, 26, 0.86);
       --border: rgba(217, 70, 239, 0.18);
       --border-hover: rgba(232, 121, 249, 0.55);
@@ -105,7 +105,48 @@
       transition: background-color 0.35s ease, color 0.25s ease;
     }
 
-    /* BOGATE DEKORACJE W TLE (BAR / WAKACJE / STUDIA) */
+    body.is-banned .container {
+      display: none;
+    }
+
+    .banned-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #070b14;
+      padding: 24px;
+      place-items: center;
+      text-align: center;
+    }
+
+    body.is-banned .banned-screen {
+      display: grid;
+    }
+
+    .banned-card {
+      max-width: 420px;
+      width: 100%;
+      background: rgba(24, 15, 28, 0.94);
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .banned-card h2 {
+      font-size: 1.4rem;
+      color: #fda4af;
+      margin-bottom: 8px;
+    }
+
+    .banned-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
     .bg-decor {
       position: fixed;
       inset: 0;
@@ -136,7 +177,7 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
@@ -190,7 +231,7 @@
     }
 
     .theme-switcher {
-      display: inline-flex;
+      display: none;
       flex-wrap: wrap;
       background: var(--bg-card);
       backdrop-filter: blur(12px);
@@ -198,6 +239,10 @@
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
+    }
+
+    .theme-switcher.admin-visible {
+      display: inline-flex;
     }
 
     .theme-btn {
@@ -251,7 +296,7 @@
       animation: pulse 2s infinite;
     }
 
-    .btn-admin {
+    .btn-pill {
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text);
@@ -263,7 +308,9 @@
       transition: all 0.2s ease;
     }
 
-    .btn-admin.unlocked {
+    .btn-pill:hover { border-color: var(--cyan); }
+
+    .btn-pill.unlocked {
       border-color: rgba(16, 185, 129, 0.5);
       color: #6ee7b7;
       background: rgba(16, 185, 129, 0.14);
@@ -274,7 +321,6 @@
       50% { transform: scale(1.35); opacity: 0.6; }
     }
 
-    /* STAN BUTELEK */
     .ingredients-strip {
       background: var(--bg-card);
       backdrop-filter: blur(12px);
@@ -327,8 +373,8 @@
     }
 
     .bottle-pill.low {
-      border-color: rgba(244, 63, 94, 0.6);
-      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.65);
+      background: rgba(244, 63, 94, 0.14);
     }
 
     .bottle-head {
@@ -373,7 +419,6 @@
       background: linear-gradient(90deg, var(--rose), #fb7185);
     }
 
-    /* BANER STATUSU + STOP AWARYJNY */
     .status-row {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -451,7 +496,6 @@
     .btn-stop:hover { filter: brightness(1.08); }
     .btn-stop:active { transform: scale(0.96); }
 
-    /* PASEK GOŚCIA */
     .guest-bar {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -504,7 +548,6 @@
 
     .btn-surprise:active { transform: scale(0.97); }
 
-    /* KOLEJKA ZAMÓWIEŃ */
     .queue-box {
       background: var(--bg-card);
       backdrop-filter: blur(12px);
@@ -522,19 +565,40 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .queue-actions-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-mini-danger {
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .queue-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
     }
 
     .queue-chip {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 11px;
+      gap: 8px;
+      padding: 7px 12px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
@@ -545,6 +609,16 @@
     .queue-chip.active-order {
       border-color: var(--cyan);
       background: rgba(45, 212, 191, 0.14);
+      box-shadow: 0 0 14px var(--cyan-glow);
+    }
+
+    .queue-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      transition: width 0.25s linear;
     }
 
     .queue-chip button {
@@ -558,7 +632,6 @@
       cursor: pointer;
     }
 
-    /* ZAKŁADKI */
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -598,7 +671,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* KARTY DRINKÓW */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -627,6 +699,10 @@
     }
 
     .drink-card.is-shot:hover { border-color: var(--amber); }
+
+    .drink-card.out-of-stock {
+      border-color: rgba(244, 63, 94, 0.35);
+    }
 
     .card-top {
       display: flex;
@@ -744,6 +820,13 @@
       box-shadow: 0 6px 18px var(--amber-glow);
     }
 
+    .btn-pour.no-liquid {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      box-shadow: none;
+    }
+
     .btn-pour:hover { filter: brightness(1.07); }
     .btn-pour:active { transform: scale(0.97); }
 
@@ -758,7 +841,6 @@
       cursor: pointer;
     }
 
-    /* FORMULARZE */
     .form-card {
       background: var(--bg-card);
       backdrop-filter: blur(14px);
@@ -948,6 +1030,106 @@
       box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
     }
 
+    /* TABELA UŻYTKOWNIKÓW W ADMINIE */
+    .users-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(6, 14, 24, 0.55);
+      margin-bottom: 14px;
+    }
+
+    table.users-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    table.users-table th,
+    table.users-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+    }
+
+    table.users-table th {
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    table.users-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .status-tag.ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .status-tag.ban {
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+    }
+
+    .row-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-act {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-act.ban {
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+    }
+
+    .btn-act.unban {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .admin-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { border-color: var(--cyan); }
+
     .hint {
       font-size: 0.8rem;
       color: var(--muted);
@@ -959,7 +1141,6 @@
       border-radius: 13px;
     }
 
-    /* STATYSTYKI + RANKING */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1092,6 +1273,53 @@
       color: var(--amber);
     }
 
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 16, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      z-index: 120;
+      padding: 16px;
+    }
+
+    .qr-modal.open {
+      display: grid;
+    }
+
+    .qr-box {
+      background: #0f1c2e;
+      border: 1px solid var(--border-hover);
+      border-radius: 24px;
+      padding: 22px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .qr-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .qr-box p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: break-all;
+    }
+
+    .qr-box img {
+      width: 210px;
+      height: 210px;
+      border-radius: 16px;
+      background: #ffffff;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -1107,9 +1335,12 @@
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
       opacity: 0;
       transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 100;
+      z-index: 130;
       pointer-events: none;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -1130,7 +1361,15 @@
   </style>
 </head>
 <body data-theme="tropical">
-  <!-- PŁYWAJĄCE IKONY W TLE (ZMIENIAJĄ SIĘ RAZEM Z MOTYWEM: WAKACJE / STUDIA / BAR) -->
+  <!-- EKRAN BLOKADY / WYRZUCENIA ZE STRONY -->
+  <div id="bannedScreen" class="banned-screen">
+    <div class="banned-card">
+      <h2>⛔ Dostęp zablokowany przez Admina</h2>
+      <p id="bannedReasonText">Twoja sesja została zablokowana lub wyproszona z panelu baru przez administratora.</p>
+      <button type="button" class="btn-secondary" onclick="adminUnlockFromBanScreen()">🔓 Odblokuj (PIN Admina)</button>
+    </div>
+  </div>
+
   <div class="bg-decor" aria-hidden="true">
     <div id="bgG1" class="bg-glyph g1">🌴</div>
     <div id="bgG2" class="bg-glyph g2">🍹</div>
@@ -1145,20 +1384,21 @@
       <div class="brand">
         <div id="brandLogo" class="brand-icon">🌴</div>
         <div>
-          <h1 id="brandTitle">Palm &amp; Campus Bar</h1>
-          <p id="brandSubtitle">Wakacje • Akademik • Koktajle na kliknięcie</p>
+          <h1 id="brandTitle">Palm &amp; Beach Bar</h1>
+          <p id="brandSubtitle">Wakacje • Palma • Koktajle pod palmą</p>
         </div>
       </div>
 
       <div class="header-right">
-        <div class="theme-switcher" title="Wybierz klimat baru">
-          <button type="button" class="theme-btn active" data-theme-btn="tropical" onclick="setTheme('tropical', this)">🌴 Wakacje</button>
-          <button type="button" class="theme-btn" data-theme-btn="campus" onclick="setTheme('campus', this)">🎓 Studia</button>
-          <button type="button" class="theme-btn" data-theme-btn="sunset" onclick="setTheme('sunset', this)">🌅 Plaża</button>
-          <button type="button" class="theme-btn" data-theme-btn="cyber" onclick="setTheme('cyber', this)">🪩 Klub</button>
+        <div id="adminThemeSwitcher" class="theme-switcher" title="Zmiana motywu (tylko Admin)">
+          <button type="button" class="theme-btn active" data-theme-btn="tropical" onclick="setTheme('tropical', this, true)">🌴 Wakacje</button>
+          <button type="button" class="theme-btn" data-theme-btn="campus" onclick="setTheme('campus', this, true)">🎓 Studia</button>
+          <button type="button" class="theme-btn" data-theme-btn="sunset" onclick="setTheme('sunset', this, true)">🌅 Plaża</button>
+          <button type="button" class="theme-btn" data-theme-btn="cyber" onclick="setTheme('cyber', this, true)">🪩 Klub</button>
         </div>
 
-        <button type="button" id="adminBtn" class="btn-admin" onclick="toggleAdminMode()">🔒 Gość (PIN)</button>
+        <button type="button" class="btn-pill" onclick="openQrModal()">📱 Kod QR</button>
+        <button type="button" id="adminBtn" class="btn-pill" onclick="toggleAdminMode()">🔒 Gość (PIN)</button>
 
         <div id="connBadge" class="badge">
           <span class="dot"></span>
@@ -1167,16 +1407,14 @@
       </div>
     </header>
 
-    <!-- STAN BUTELEK -->
     <div class="ingredients-strip">
       <div class="strip-top">
         <span class="strip-title">🍾 Stan butelek w barze (automatyczne odliczanie ml)</span>
-        <button type="button" class="btn-edit-ing" onclick="openAdminTab('pumps')">⚙️ Składniki / Butelki / Kalibracja</button>
+        <button type="button" class="btn-edit-ing" onclick="openAdminTab('pumps')">🔒 Admin: Składniki, Butelki &amp; Goście</button>
       </div>
       <div id="bottlesGrid" class="bottles-grid"></div>
     </div>
 
-    <!-- BANER STATUSU + STOP AWARYJNY -->
     <div class="status-row">
       <div id="statusBanner" class="status-banner">
         <div class="status-icon" id="statusEmoji">🍹</div>
@@ -1188,31 +1426,31 @@
       <button type="button" class="btn-stop" onclick="emergencyStop()">🛑 STOP AWARYJNY</button>
     </div>
 
-    <!-- IMIĘ GOŚCIA + ZASKOCZ MNIE -->
     <div class="guest-bar">
       <div class="guest-input-wrap">
         <span>👤 Dla kogo:</span>
-        <input type="text" id="guestNameInput" maxlength="16" placeholder="Twoje imię / ksywka (np. Kuba)" />
+        <input type="text" id="guestNameInput" maxlength="16" placeholder="Twoje imię / ksywka (np. Kuba)" oninput="syncCurrentUserInfo()" />
       </div>
       <button type="button" class="btn-surprise" onclick="surpriseMe()">🎲 Zaskocz mnie</button>
     </div>
 
-    <!-- KOLEJKA ZAMÓWIEŃ -->
     <div class="queue-box">
       <div class="queue-title">
-        <span>📋 Kolejka przy barze</span>
-        <span id="queueCountLbl">0 w kolejce</span>
+        <span>📋 Kolejka przy barze (kolejne zamówienie rusza po zakończeniu obecnego)</span>
+        <div class="queue-actions-inline">
+          <span id="queueCountLbl">0 w kolejce</span>
+          <button type="button" class="btn-mini-danger" onclick="clearAllQueue()">🧹 Wyczyść kolejkę</button>
+        </div>
       </div>
       <div id="queueList" class="queue-list">
         <span style="font-size:0.8rem; color:var(--muted);">Brak oczekujących zamówień</span>
       </div>
     </div>
 
-    <!-- ZAKŁADKI -->
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="menu" onclick="switchTab('menu', this)">🍹 Nalewanie</button>
       <button type="button" class="tab-btn" data-tab="creator" onclick="switchTab('creator', this)">➕ Nowy przepis</button>
-      <button type="button" class="tab-btn" data-tab="pumps" onclick="switchTab('pumps', this)">🔒 Pompki &amp; Butelki</button>
+      <button type="button" class="tab-btn" data-tab="pumps" onclick="openAdminTab('pumps', this)">🔒 Admin Panel</button>
       <button type="button" class="tab-btn" data-tab="stats" onclick="switchTab('stats', this)">📊 Statystyki</button>
     </div>
 
@@ -1264,18 +1502,48 @@
       </div>
     </div>
 
-    <!-- 3. POMPKI, BUTELKI I KALIBRACJA (PIN 9999) -->
+    <!-- 3. PANEL ADMINA (PIN 9999) -->
     <div id="tab-pumps" class="section">
+      <!-- SPIS UŻYTKOWNIKÓW + BLOKOWANIE / WYRZUCANIE -->
       <div class="form-card">
-        <h2>Składniki, stan butelek i kalibracja pompek (PIN: 9999)</h2>
-        <p class="form-sub">Ustaw nazwę składnika, pojemność/stan butelki w ml oraz czas nalewania 100 ml w milisekundach.</p>
+        <h2>👥 Użytkownicy i urządzenia na stronie (Admin)</h2>
+        <p class="form-sub">Przeglądarki nie ujawniają dokładnego modelu telefonu (np. „iPhone 14 Pro”), więc poniżej widnieje przybliżony profil urządzenia z przeglądarki (platforma, system, ekran).</p>
+
+        <div class="users-table-wrap">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>Użytkownik</th>
+                <th>Urządzenie (przybliżone)</th>
+                <th>Aktywność</th>
+                <th>Status</th>
+                <th>Akcje Admina</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTbody">
+              <tr><td colspan="5" style="color:var(--muted);">Brak zapisanych sesji</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-tools-row">
+          <button type="button" class="btn-secondary" onclick="clearAllQueue()">🧹 Wyczyść całą kolejkę</button>
+          <button type="button" class="btn-secondary" onclick="exportBarSnapshot()">📥 Eksportuj stan (JSON)</button>
+          <button type="button" class="btn-secondary" onclick="resetHistoryStats()">🗑️ Wyczyść historię i statystyki</button>
+        </div>
+      </div>
+
+      <!-- POMPKI, BUTELKI I KALIBRACJA -->
+      <div class="form-card">
+        <h2>🍾 Składniki, stan butelek i kalibracja pompek (PIN: 9999)</h2>
+        <p class="form-sub">Ustaw nazwę składnika, stan butelki w ml oraz czas nalewania 100 ml w milisekundach.</p>
 
         <div id="pumpConfigEditor" class="pumps-grid"></div>
 
         <button type="button" class="btn-save" onclick="savePumpConfig()">✅ Zapisz konfigurację pompek</button>
 
         <div class="hint">
-          🔐 Zmiany konfiguracji i usuwanie przepisów chroni PIN <strong>9999</strong>. Kalibracja <strong>4000 ms / 100 ml</strong> oznacza 40 ms na każdy 1 ml.
+          ℹ️ <strong>Uwaga techniczna (obiektywnie):</strong> To aplikacja statyczna w przeglądarce bez własnego serwera autoryzacji. Blokowanie po ID sesji i w bazie Firebase działa na panelu, ale osoba znająca narzędzia deweloperskie przeglądarki może spróbować wyczyścić pamięć lokalną — do twardej ochrony wymagany jest serwer/autoryzacja.
         </div>
       </div>
     </div>
@@ -1319,12 +1587,22 @@
     </div>
   </div>
 
+  <div id="qrModal" class="qr-modal" onclick="closeQrModal(event)">
+    <div class="qr-box">
+      <h3>📱 Zeskanuj telefonem</h3>
+      <p id="qrUrlText"></p>
+      <img id="qrImg" alt="Kod QR do baru" />
+      <button type="button" class="btn-save" onclick="closeQrModal()">Zamknij</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
     const ADMIN_PIN = "9999";
     const DEFAULT_BOTTLE_ML = 1000;
     const DEFAULT_MS_PER_100ML = 4000;
+    const MIN_POUR_DISPLAY_MS = 4000;
 
     const THEME_META = {
       tropical: {
@@ -1364,6 +1642,7 @@
     ];
 
     let isAdminUnlocked = false;
+    let currentTheme = "tropical";
     let pumpNames = [...defaultPumpNames];
     let pumpCalMs100 = [4000, 4000, 4000, 4000, 4000, 4000];
     let bottleMaxMl = [1000, 1000, 1000, 1000, 1000, 1000];
@@ -1371,8 +1650,27 @@
     let customRecipes = [];
     let orderQueue = [];
     let historyLogs = [];
+    let seenUsers = {};
+    let bannedSessionIds = [];
     let activeShotPumpIndex = 5;
     let toastTimer = null;
+
+    let activeQueueTimer = null;
+    let activeQueueInterval = null;
+    let activeOrderId = null;
+    let activeOrderStart = 0;
+    let activeOrderDuration = MIN_POUR_DISPLAY_MS;
+
+    let mySessionId = "";
+    try {
+      mySessionId = sessionStorage.getItem("barman_my_sid") || "";
+      if (!mySessionId) {
+        mySessionId = "sid_" + Math.random().toString(36).slice(2, 8) + "_" + Date.now().toString(36).slice(-4);
+        sessionStorage.setItem("barman_my_sid", mySessionId);
+      }
+    } catch (e) {
+      mySessionId = "sid_temp_" + Date.now();
+    }
 
     try {
       const savedNames = JSON.parse(localStorage.getItem("barman_pump_names") || "null");
@@ -1394,6 +1692,9 @@
       customRecipes = JSON.parse(localStorage.getItem("barman_recipes") || "[]");
       orderQueue = JSON.parse(localStorage.getItem("barman_queue") || "[]");
       historyLogs = JSON.parse(localStorage.getItem("barman_history") || "[]");
+      seenUsers = JSON.parse(localStorage.getItem("barman_users") || "{}") || {};
+      bannedSessionIds = JSON.parse(localStorage.getItem("barman_banned_sids") || "[]") || [];
+
       const savedGuest = localStorage.getItem("barman_guest_name") || "";
       const gInput = document.getElementById("guestNameInput");
       if (gInput && savedGuest) gInput.value = savedGuest;
@@ -1405,6 +1706,159 @@
     window.onDeleteRecipeHook = null;
     window.onSaveConfigHook = null;
     window.onQueueSyncHook = null;
+    window.onThemeSaveHook = null;
+    window.onUserSyncHook = null;
+    window.onBanSyncHook = null;
+
+    // Przybliżony opis urządzenia z przeglądarki (przeglądarki nie zwracają dokładnego modelu telefonu)
+    function detectApproxDevice() {
+      const ua = navigator.userAgent || "";
+      let deviceType = "Komputer";
+      if (/iPad/i.test(ua)) deviceType = "iPad (przybliżone)";
+      else if (/iPhone/i.test(ua)) deviceType = "iPhone (model ukryty przez przeglądarkę)";
+      else if (/Android/i.test(ua)) deviceType = /Mobile/i.test(ua) ? "Telefon Android" : "Tablet Android";
+      else if (/Mobi/i.test(ua)) deviceType = "Smartfon";
+
+      let os = "Nieznany OS";
+      if (/iPhone OS|iOS/i.test(ua)) os = "iOS";
+      else if (/Android/i.test(ua)) os = "Android";
+      else if (/Windows NT/i.test(ua)) os = "Windows";
+      else if (/Mac OS X/i.test(ua)) os = "macOS";
+      else if (/Linux/i.test(ua)) os = "Linux";
+
+      let browser = "Przeglądarka";
+      if (/Edg\//i.test(ua)) browser = "Edge";
+      else if (/OPR\//i.test(ua)) browser = "Opera";
+      else if (/Chrome\//i.test(ua)) browser = "Chrome";
+      else if (/Safari\//i.test(ua) && !/Chrome/i.test(ua)) browser = "Safari";
+      else if (/Firefox\//i.test(ua)) browser = "Firefox";
+
+      const dims = `${window.screen?.width || window.innerWidth}×${window.screen?.height || window.innerHeight}`;
+      return `${deviceType} • ${os} • ${browser} (${dims})`;
+    }
+
+    function syncCurrentUserInfo() {
+      const name = (document.getElementById("guestNameInput")?.value || "").trim() || "Gość";
+      try { localStorage.setItem("barman_guest_name", name === "Gość" ? "" : name); } catch (e) {}
+
+      const existing = seenUsers[mySessionId] || {};
+      seenUsers[mySessionId] = {
+        sid: mySessionId,
+        name,
+        device: existing.device || detectApproxDevice(),
+        lastSeen: new Date().toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+        ordersCount: existing.ordersCount || 0,
+        kicked: Boolean(existing.kicked)
+      };
+
+      persistState();
+      if (typeof window.onUserSyncHook === "function") {
+        window.onUserSyncHook(seenUsers[mySessionId]);
+      }
+      renderAdminUsersTable();
+      checkBanEnforcement();
+    }
+
+    function checkBanEnforcement() {
+      const userRec = seenUsers[mySessionId] || {};
+      const isBanned = bannedSessionIds.includes(mySessionId) || Boolean(userRec.kicked);
+      if (isBanned && !isAdminUnlocked) {
+        document.body.classList.add("is-banned");
+        const reason = document.getElementById("bannedReasonText");
+        if (reason) {
+          reason.textContent = `Sesja (${mySessionId}) została zablokowana lub wyproszona ze strony przez administratora.`;
+        }
+      } else {
+        document.body.classList.remove("is-banned");
+      }
+    }
+
+    function adminUnlockFromBanScreen() {
+      const entered = window.prompt("Wpisz PIN Admina, aby odblokować ten ekran:");
+      if (entered && entered.trim() === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        bannedSessionIds = bannedSessionIds.filter((id) => id !== mySessionId);
+        if (seenUsers[mySessionId]) seenUsers[mySessionId].kicked = false;
+        persistState();
+        updateAdminUI();
+        checkBanEnforcement();
+        renderAdminUsersTable();
+        showToast("🔓 Odblokowano dostęp jako Admin");
+      } else if (entered !== null) {
+        showToast("❌ Nieprawidłowy PIN!");
+      }
+    }
+
+    function renderAdminUsersTable() {
+      const tbody = document.getElementById("adminUsersTbody");
+      if (!tbody) return;
+      const list = Object.values(seenUsers || {});
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Brak zapisanych sesji</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list
+        .sort((a, b) => (a.sid === mySessionId ? -1 : b.sid === mySessionId ? 1 : 0))
+        .map((u) => {
+          const isBan = bannedSessionIds.includes(u.sid) || Boolean(u.kicked);
+          const isMe = u.sid === mySessionId;
+          return `
+            <tr>
+              <td>
+                <strong>${escapeHtml(u.name || "Gość")}</strong>${isMe ? " (Ty)" : ""}<br />
+                <span style="font-size:0.7rem; color:var(--muted);">${escapeHtml(u.sid)}</span>
+              </td>
+              <td>${escapeHtml(u.device || "Nieznane urządzenie")}</td>
+              <td>${escapeHtml(u.lastSeen || "-")} • ${u.ordersCount || 0} zam.</td>
+              <td>
+                <span class="status-tag ${isBan ? "ban" : "ok"}">${isBan ? "Zablokowany" : "Aktywny"}</span>
+              </td>
+              <td>
+                <div class="row-btns">
+                  ${
+                    isBan
+                      ? `<button type="button" class="btn-act unban" onclick="setUserBan('${escapeAttr(u.sid)}', false)">Odblokuj</button>`
+                      : `<button type="button" class="btn-act ban" onclick="setUserBan('${escapeAttr(u.sid)}', true)">Zablokuj</button>
+                         <button type="button" class="btn-act ban" onclick="kickUser('${escapeAttr(u.sid)}')">Wyrzuć</button>`
+                  }
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function setUserBan(sid, shouldBan) {
+      if (!ensureAdminAccess("blokowanie użytkowników")) return;
+      if (shouldBan) {
+        if (!bannedSessionIds.includes(sid)) bannedSessionIds.push(sid);
+        if (seenUsers[sid]) seenUsers[sid].kicked = true;
+        showToast(`⛔ Zablokowano użytkownika: ${seenUsers[sid]?.name || sid}`);
+      } else {
+        bannedSessionIds = bannedSessionIds.filter((id) => id !== sid);
+        if (seenUsers[sid]) seenUsers[sid].kicked = false;
+        showToast(`✅ Odblokowano użytkownika: ${seenUsers[sid]?.name || sid}`);
+      }
+      persistState();
+      if (typeof window.onBanSyncHook === "function") window.onBanSyncHook(bannedSessionIds);
+      if (typeof window.onUserSyncHook === "function" && seenUsers[sid]) window.onUserSyncHook(seenUsers[sid]);
+      renderAdminUsersTable();
+      checkBanEnforcement();
+    }
+
+    function kickUser(sid) {
+      if (!ensureAdminAccess("wyrzucenie użytkownika")) return;
+      if (!bannedSessionIds.includes(sid)) bannedSessionIds.push(sid);
+      if (seenUsers[sid]) seenUsers[sid].kicked = true;
+      persistState();
+      if (typeof window.onBanSyncHook === "function") window.onBanSyncHook(bannedSessionIds);
+      if (typeof window.onUserSyncHook === "function" && seenUsers[sid]) window.onUserSyncHook(seenUsers[sid]);
+      renderAdminUsersTable();
+      checkBanEnforcement();
+      showToast(`🚪 Wyrzucono użytkownika: ${seenUsers[sid]?.name || sid}`);
+    }
 
     function mlToMsPump(pumpIdx, ml) {
       const cleanMl = Math.max(0, Number(ml) || 0);
@@ -1420,11 +1874,12 @@
 
     function ensureAdminAccess(actionLabel = "tej akcji") {
       if (isAdminUnlocked) return true;
-      const entered = window.prompt(`Tryb Gościa — wpisz PIN Admina (4 cyfry), aby odblokować ${actionLabel}:`);
+      const entered = window.prompt(`Tryb Gościa — wpisz PIN Admina, aby odblokować ${actionLabel}:`);
       if (entered === null) return false;
       if (entered.trim() === ADMIN_PIN) {
         isAdminUnlocked = true;
-        updateAdminButton();
+        updateAdminUI();
+        checkBanEnforcement();
         showToast("🔓 Odblokowano tryb Admina");
         return true;
       }
@@ -1435,33 +1890,43 @@
     function toggleAdminMode() {
       if (isAdminUnlocked) {
         isAdminUnlocked = false;
-        updateAdminButton();
+        updateAdminUI();
+        const activeTab = document.querySelector(".section.active")?.id;
+        if (activeTab === "tab-pumps") switchTab("menu");
+        checkBanEnforcement();
         showToast("🔒 Zablokowano tryb Admina (Gość)");
         return;
       }
-      ensureAdminAccess("panel ustawień");
+      ensureAdminAccess("panel ustawień i motywów");
     }
 
-    function updateAdminButton() {
+    function updateAdminUI() {
       const btn = document.getElementById("adminBtn");
-      if (!btn) return;
-      if (isAdminUnlocked) {
-        btn.classList.add("unlocked");
-        btn.textContent = "🔓 Admin (9999)";
-      } else {
-        btn.classList.remove("unlocked");
-        btn.textContent = "🔒 Gość (PIN)";
+      const themeBox = document.getElementById("adminThemeSwitcher");
+      if (btn) {
+        if (isAdminUnlocked) {
+          btn.classList.add("unlocked");
+          btn.textContent = "🔓 Admin (Wyloguj)";
+        } else {
+          btn.classList.remove("unlocked");
+          btn.textContent = "🔒 Gość (PIN)";
+        }
+      }
+      if (themeBox) {
+        themeBox.classList.toggle("admin-visible", isAdminUnlocked);
       }
     }
 
-    function openAdminTab(tabName) {
-      if (ensureAdminAccess("konfigurację pompek")) {
-        switchTab(tabName);
-      }
+    function openAdminTab(tabName, btn) {
+      if (!ensureAdminAccess("panel Admina")) return;
+      renderAdminUsersTable();
+      switchTab(tabName, btn);
     }
 
-    function setTheme(themeName, btn) {
+    function setTheme(themeName, btn, byAdmin = false) {
+      if (byAdmin && !ensureAdminAccess("zmianę motywu")) return;
       const meta = THEME_META[themeName] || THEME_META.tropical;
+      currentTheme = themeName;
       document.body.setAttribute("data-theme", themeName);
 
       document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
@@ -1481,6 +1946,27 @@
       });
 
       try { localStorage.setItem("barman_theme", themeName); } catch (e) {}
+      if (byAdmin && typeof window.onThemeSaveHook === "function") {
+        window.onThemeSaveHook(themeName);
+      }
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById("qrModal");
+      const urlText = document.getElementById("qrUrlText");
+      const qrImg = document.getElementById("qrImg");
+      const targetUrl = window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://kicek661.github.io/BarMan/";
+      urlText.textContent = targetUrl;
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(targetUrl)}`;
+      modal.classList.add("open");
+    }
+
+    function closeQrModal(ev) {
+      if (!ev || ev.target.id === "qrModal") {
+        document.getElementById("qrModal").classList.remove("open");
+      }
     }
 
     function renderBottlesStrip() {
@@ -1690,7 +2176,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function switchTab(tabName, btn) {
@@ -1706,6 +2192,16 @@
       return (times || [0, 0, 0, 0, 0, 0]).map((t, idx) => msToMlPump(idx, t));
     }
 
+    function checkMissingLiquids(mls) {
+      const missing = [];
+      mls.forEach((ml, idx) => {
+        if (ml > 0 && (bottleRemMl[idx] ?? 0) < ml) {
+          missing.push(`${pumpNames[idx]} (jest ${bottleRemMl[idx] ?? 0} ml, potrzeba ${ml} ml)`);
+        }
+      });
+      return missing;
+    }
+
     function renderDrinks() {
       const grid = document.getElementById("drinksGrid");
       if (!grid) return;
@@ -1718,9 +2214,11 @@
         const mls = getRecipeMlList(times);
         const maxMs = Math.max(...times, 1);
         const totalMl = mls.reduce((a, b) => a + b, 0);
+        const missingList = checkMissingLiquids(mls);
+        const isUnavailable = missingList.length > 0;
 
         const card = document.createElement("div");
-        card.className = "drink-card" + (isShot ? " is-shot" : "");
+        card.className = "drink-card" + (isShot ? " is-shot" : "") + (isUnavailable ? " out-of-stock" : "");
 
         const headerInfo = document.createElement("div");
         const topRow = document.createElement("div");
@@ -1779,8 +2277,13 @@
 
         const pourBtn = document.createElement("button");
         pourBtn.type = "button";
-        pourBtn.className = "btn-pour" + (isShot ? " shot" : "");
-        pourBtn.textContent = isShot ? `Nalej szota (${totalMl} ml)` : `Nalej drinka (${totalMl} ml)`;
+        if (isUnavailable) {
+          pourBtn.className = "btn-pour no-liquid";
+          pourBtn.textContent = "⚠️ Brak płynu w butelce";
+        } else {
+          pourBtn.className = "btn-pour" + (isShot ? " shot" : "");
+          pourBtn.textContent = isShot ? `Nalej szota (${totalMl} ml)` : `Nalej drinka (${totalMl} ml)`;
+        }
         pourBtn.addEventListener("click", () => orderDrink(rec));
         actionsDiv.appendChild(pourBtn);
 
@@ -1806,35 +2309,51 @@
     }
 
     function orderDrink(rec) {
+      checkBanEnforcement();
+      if (document.body.classList.contains("is-banned")) return;
+
       const guest = getGuestName();
       const times = rec.times || [0, 0, 0, 0, 0, 0];
       const mls = getRecipeMlList(times);
       const totalMl = mls.reduce((a, b) => a + b, 0);
 
-      const lowBottles = [];
-      mls.forEach((ml, idx) => {
-        if (ml > 0 && bottleRemMl[idx] < ml) {
-          lowBottles.push(`${pumpNames[idx]} (${bottleRemMl[idx]} ml)`);
-        }
-      });
-      if (lowBottles.length > 0) {
-        showToast(`⚠️ Za mało płynu w butelce: ${lowBottles.join(", ")}`);
+      const missingList = checkMissingLiquids(mls);
+      if (missingList.length > 0) {
+        const banner = document.getElementById("statusBanner");
+        if (banner) banner.classList.add("stopped");
+        document.getElementById("statusEmoji").textContent = "⚠️";
+        document.getElementById("statusTitle").textContent = `Nie można zrobić: ${rec.name} — BRAK PŁYNU!`;
+        document.getElementById("statusDesc").textContent = `Brakuje: ${missingList.join(", ")}`;
+        showToast(`⛔ Nie można zrobić! Brak płynu: ${missingList[0]}`);
+        return;
       }
 
-      const banner = document.getElementById("statusBanner");
-      if (banner) banner.classList.remove("stopped");
-      document.getElementById("statusEmoji").textContent = rec.vessel === "KIELISZEK" ? "🥂" : "🍹";
-      document.getElementById("statusTitle").textContent = `${guest} → ${rec.name} (${totalMl} ml)`;
-      document.getElementById("statusDesc").textContent = `Naczynie: ${rec.vessel} • Dodano do kolejki`;
-      showToast(`🚀 Kolejka: ${guest} — ${rec.name}`);
+      mls.forEach((ml, idx) => {
+        if (ml > 0) {
+          bottleRemMl[idx] = Math.max(0, (bottleRemMl[idx] ?? bottleMaxMl[idx]) - ml);
+        }
+      });
+      renderBottlesStrip();
+      renderDrinks();
+
+      if (!seenUsers[mySessionId]) syncCurrentUserInfo();
+      seenUsers[mySessionId].name = guest;
+      seenUsers[mySessionId].ordersCount = (seenUsers[mySessionId].ordersCount || 0) + 1;
+      seenUsers[mySessionId].lastSeen = new Date().toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      renderAdminUsersTable();
+      if (typeof window.onUserSyncHook === "function") window.onUserSyncHook(seenUsers[mySessionId]);
+
+      const pourDurationMs = Math.max(MIN_POUR_DISPLAY_MS, Math.max(...times, 0));
 
       const orderItem = {
         id: "ord_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        sid: mySessionId,
         gosc: guest,
         nazwa: rec.name,
         naczynie: rec.vessel,
         objetoscMl: totalMl,
         mlSkadnikow: mls,
+        czasMs: pourDurationMs,
         t1: times[0] || 0,
         t2: times[1] || 0,
         t3: times[2] || 0,
@@ -1847,46 +2366,94 @@
       };
 
       orderQueue.push(orderItem);
+      persistState();
       renderQueue();
+      processQueueNext();
 
-      mls.forEach((ml, idx) => {
-        if (ml > 0) {
-          bottleRemMl[idx] = Math.max(0, (bottleRemMl[idx] ?? bottleMaxMl[idx]) - ml);
-        }
-      });
-      renderBottlesStrip();
-
-      if (typeof window.onOrderHook === "function") {
-        window.onOrderHook(orderItem, orderQueue, bottleRemMl);
+      if (orderQueue.length > 1) {
+        showToast(`⏳ ${guest}: ${rec.name} dodany na #${orderQueue.length} miejsce w kolejce`);
       } else {
-        const now = new Date();
-        historyLogs.push({
-          gosc: guest,
-          nazwa: rec.name,
-          naczynie: rec.vessel,
-          ml: totalMl,
-          mlSkadnikow: mls,
-          data: now.toISOString().slice(0, 10),
-          godzina: now.toTimeString().slice(0, 5),
-          status: "OK"
-        });
-        setTimeout(() => {
-          orderQueue = orderQueue.filter((q) => q.id !== orderItem.id);
-          renderQueue();
-          persistState();
-        }, 1500);
-        renderStats();
+        showToast(`🚀 Nalewanie dla ${guest}: ${rec.name}`);
+      }
+    }
+
+    function processQueueNext() {
+      if (!orderQueue.length) {
+        activeOrderId = null;
+        clearTimeout(activeQueueTimer);
+        clearInterval(activeQueueInterval);
+        const banner = document.getElementById("statusBanner");
+        if (banner) banner.classList.remove("stopped");
+        document.getElementById("statusEmoji").textContent = "🍹";
+        document.getElementById("statusTitle").textContent = "Bar otwarty — gotowy do nalewania";
+        document.getElementById("statusDesc").textContent = "Kolejka pusta • Postaw naczynie i wybierz pozycję";
+        renderQueue();
+        return;
       }
 
-      persistState();
+      const current = orderQueue[0];
+      if (activeOrderId === current.id) return;
+
+      activeOrderId = current.id;
+      activeOrderStart = Date.now();
+      activeOrderDuration = Math.max(MIN_POUR_DISPLAY_MS, current.czasMs || MIN_POUR_DISPLAY_MS);
+
+      const banner = document.getElementById("statusBanner");
+      if (banner) banner.classList.remove("stopped");
+      document.getElementById("statusEmoji").textContent = current.naczynie === "KIELISZEK" ? "🥂" : "🍹";
+      document.getElementById("statusTitle").textContent = `Nalewanie: ${current.gosc} → ${current.nazwa} (${current.objetoscMl} ml)`;
+      document.getElementById("statusDesc").textContent = `Naczynie: ${current.naczynie} • Czas cyklu: ${(activeOrderDuration / 1000).toFixed(1)} s`;
+
+      if (typeof window.onOrderHook === "function") {
+        window.onOrderHook(current, orderQueue, bottleRemMl);
+      }
+
+      clearInterval(activeQueueInterval);
+      activeQueueInterval = setInterval(() => {
+        renderQueue();
+      }, 200);
+
+      clearTimeout(activeQueueTimer);
+      activeQueueTimer = setTimeout(() => {
+        clearInterval(activeQueueInterval);
+        const finished = orderQueue.shift();
+        activeOrderId = null;
+
+        if (finished && typeof window.onOrderHook !== "function") {
+          const now = new Date();
+          historyLogs.push({
+            gosc: finished.gosc,
+            nazwa: finished.nazwa,
+            naczynie: finished.naczynie,
+            ml: finished.objetoscMl,
+            mlSkadnikow: finished.mlSkadnikow,
+            data: now.toISOString().slice(0, 10),
+            godzina: now.toTimeString().slice(0, 5),
+            status: "OK"
+          });
+          renderStats();
+        }
+
+        if (typeof window.onQueueSyncHook === "function") {
+          window.onQueueSyncHook(orderQueue);
+        }
+
+        persistState();
+        renderQueue();
+        processQueueNext();
+      }, activeOrderDuration);
     }
 
     function emergencyStop() {
+      clearTimeout(activeQueueTimer);
+      clearInterval(activeQueueInterval);
+      activeOrderId = null;
+
       const banner = document.getElementById("statusBanner");
       if (banner) banner.classList.add("stopped");
       document.getElementById("statusEmoji").textContent = "🛑";
       document.getElementById("statusTitle").textContent = "STOP AWARYJNY WYSŁANY";
-      document.getElementById("statusDesc").textContent = "Wysłano sygnał zatrzymania pomp do zlecenia / Arduino";
+      document.getElementById("statusDesc").textContent = "Zatrzymano nalewanie i wstrzymano aktywny cykl";
       showToast("🛑 Wysłano sygnał STOP AWARYJNY!");
 
       const stopPayload = {
@@ -1904,31 +2471,30 @@
     }
 
     function surpriseMe() {
-      const all = [...defaultRecipes, ...customRecipes];
-      if (all.length > 0 && Math.random() < 0.65) {
+      const all = [...defaultRecipes, ...customRecipes].filter((r) => checkMissingLiquids(getRecipeMlList(r.times)).length === 0);
+      if (all.length > 0 && Math.random() < 0.7) {
         const pick = all[Math.floor(Math.random() * all.length)];
         showToast(`🎲 Wylosowano: ${pick.name}`);
         orderDrink(pick);
         return;
       }
 
-      const chosenPumps = [];
-      for (let i = 0; i < 5; i++) {
-        if (Math.random() < 0.5) chosenPumps.push(i);
+      const availablePumps = [0, 1, 2, 3, 4].filter((idx) => (bottleRemMl[idx] ?? 0) >= 30);
+      if (!availablePumps.length) {
+        showToast("⛔ Nie można wylosować — brak płynu w butelkach!");
+        return;
       }
-      if (chosenPumps.length === 0) chosenPumps.push(0, 1);
 
+      const chosen = availablePumps.sort(() => Math.random() - 0.5).slice(0, Math.min(2, availablePumps.length));
       const times = [0, 0, 0, 0, 0, 0];
-      const randomMls = [20, 30, 40, 50, 60];
-      chosenPumps.forEach((idx) => {
-        const ml = randomMls[Math.floor(Math.random() * randomMls.length)];
+      chosen.forEach((idx) => {
+        const maxSafe = Math.min(50, bottleRemMl[idx]);
+        const ml = maxSafe >= 30 ? 30 : maxSafe;
         times[idx] = mlToMsPump(idx, ml);
       });
 
-      const mixName = "Mix " + chosenPumps.map((i) => pumpNames[i].slice(0, 4)).join("+");
-      const randomRec = { name: mixName.slice(0, 15), vessel: "SZKLANKA", times };
-      showToast(`🎲 Losowy mix: ${randomRec.name}`);
-      orderDrink(randomRec);
+      const mixName = "Mix " + chosen.map((i) => pumpNames[i].slice(0, 4)).join("+");
+      orderDrink({ name: mixName.slice(0, 15), vessel: "SZKLANKA", times });
     }
 
     function renderQueue() {
@@ -1945,10 +2511,22 @@
       list.innerHTML = orderQueue
         .map((item, idx) => {
           const isFirst = idx === 0;
+          let progressHtml = "";
+          let timeHint = "";
+
+          if (isFirst && activeOrderId === item.id) {
+            const elapsed = Date.now() - activeOrderStart;
+            const pct = Math.min(100, Math.max(4, Math.round((elapsed / activeOrderDuration) * 100)));
+            const leftSec = Math.max(0, ((activeOrderDuration - elapsed) / 1000)).toFixed(1);
+            timeHint = ` • ${leftSec}s`;
+            progressHtml = `<div class="queue-progress" style="width:${pct}%"></div>`;
+          }
+
           return `
             <div class="queue-chip ${isFirst ? "active-order" : ""}">
-              <span>${isFirst ? "🔥 Teraz:" : `#${idx + 1}`} <strong>${escapeHtml(item.gosc || "Gość")}</strong> — ${escapeHtml(item.nazwa)} (${item.objetoscMl || 0} ml)</span>
-              <button type="button" title="Usuń z kolejki" onclick="removeFromQueue('${item.id}')">✕</button>
+              <span>${isFirst ? "🔥 Teraz:" : `#${idx + 1} Czeka:`} <strong>${escapeHtml(item.gosc || "Gość")}</strong> — ${escapeHtml(item.nazwa)} (${item.objetoscMl || 0} ml${timeHint})</span>
+              <button type="button" title="Usuń z kolejki (Admin)" onclick="removeFromQueue('${item.id}')">✕</button>
+              ${progressHtml}
             </div>
           `;
         })
@@ -1957,11 +2535,64 @@
 
     function removeFromQueue(id) {
       if (!ensureAdminAccess("usunięcie z kolejki")) return;
+      const wasActive = id === activeOrderId;
       orderQueue = orderQueue.filter((q) => q.id !== id);
+      if (wasActive) {
+        clearTimeout(activeQueueTimer);
+        clearInterval(activeQueueInterval);
+        activeOrderId = null;
+      }
       renderQueue();
       persistState();
       if (typeof window.onQueueSyncHook === "function") window.onQueueSyncHook(orderQueue);
+      if (wasActive) processQueueNext();
       showToast("Usunięto pozycję z kolejki");
+    }
+
+    function clearAllQueue() {
+      if (!ensureAdminAccess("wyczyszczenie kolejki")) return;
+      clearTimeout(activeQueueTimer);
+      clearInterval(activeQueueInterval);
+      activeOrderId = null;
+      orderQueue = [];
+      renderQueue();
+      persistState();
+      if (typeof window.onQueueSyncHook === "function") window.onQueueSyncHook(orderQueue);
+      processQueueNext();
+      showToast("🧹 Wyczyszczono całą kolejkę");
+    }
+
+    function exportBarSnapshot() {
+      if (!ensureAdminAccess("eksport danych")) return;
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        theme: currentTheme,
+        pumpNames,
+        pumpCalMs100,
+        bottleMaxMl,
+        bottleRemMl,
+        users: Object.values(seenUsers),
+        bannedSessionIds,
+        queue: orderQueue,
+        historyCount: historyLogs.length
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `barman-snapshot-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📥 Wyeksportowano stan baru (JSON)");
+    }
+
+    function resetHistoryStats() {
+      if (!ensureAdminAccess("czyszczenie historii i statystyk")) return;
+      if (!window.confirm("Na pewno wyczyścić całą historię nalewań i statystyki?")) return;
+      historyLogs = [];
+      persistState();
+      renderStats();
+      showToast("🗑️ Wyczyszczono historię i statystyki");
     }
 
     function addCustomRecipe() {
@@ -2098,6 +2729,8 @@
         localStorage.setItem("barman_recipes", JSON.stringify(customRecipes));
         localStorage.setItem("barman_queue", JSON.stringify(orderQueue));
         localStorage.setItem("barman_history", JSON.stringify(historyLogs));
+        localStorage.setItem("barman_users", JSON.stringify(seenUsers));
+        localStorage.setItem("barman_banned_sids", JSON.stringify(bannedSessionIds));
       } catch (e) {}
     }
 
@@ -2116,15 +2749,16 @@
     try {
       const savedTheme = localStorage.getItem("barman_theme");
       if (savedTheme && THEME_META[savedTheme]) {
-        setTheme(savedTheme);
+        setTheme(savedTheme, null, false);
       } else {
-        setTheme("tropical");
+        setTheme("tropical", null, false);
       }
     } catch (e) {
-      setTheme("tropical");
+      setTheme("tropical", null, false);
     }
 
-    updateAdminButton();
+    updateAdminUI();
+    syncCurrentUserInfo();
     renderBottlesStrip();
     buildPumpConfigEditor();
     buildPumpInputs();
@@ -2133,6 +2767,7 @@
     renderQueue();
     renderDrinks();
     renderStats();
+    if (orderQueue.length > 0) processQueueNext();
   </script>
 
   <!-- OPCJONALNA INTEGRACJA Z FIREBASE -->
@@ -2175,12 +2810,42 @@
         window.onQueueSyncHook = (queue) => set(ref(db, "kolejka"), queue);
         window.onAddRecipeHook = (newRec) => push(ref(db, "receptury"), newRec);
         window.onDeleteRecipeHook = (id) => remove(ref(db, `receptury/${id}`));
+        window.onThemeSaveHook = (themeName) => set(ref(db, "motyw"), themeName);
+        window.onUserSyncHook = (userObj) => {
+          if (userObj && userObj.sid) set(ref(db, `uzytkownicy/${userObj.sid}`), userObj);
+        };
+        window.onBanSyncHook = (bannedList) => set(ref(db, "zablokowani"), bannedList);
         window.onSaveConfigHook = (cfg) => {
           set(ref(db, "skladniki"), cfg.skladniki);
           set(ref(db, "kalibracja100ml"), cfg.kalibracja100ml);
           set(ref(db, "butelkiStanMl"), cfg.butelkiStanMl);
           set(ref(db, "butelkiMaxMl"), cfg.butelkiMaxMl);
         };
+
+        syncCurrentUserInfo();
+
+        onValue(ref(db, "uzytkownicy"), (snap) => {
+          const val = snap.val();
+          seenUsers = val && typeof val === "object" ? { ...seenUsers, ...val } : seenUsers;
+          persistState();
+          renderAdminUsersTable();
+          checkBanEnforcement();
+        });
+
+        onValue(ref(db, "zablokowani"), (snap) => {
+          const val = snap.val();
+          bannedSessionIds = Array.isArray(val) ? val : (val ? Object.values(val) : []);
+          persistState();
+          renderAdminUsersTable();
+          checkBanEnforcement();
+        });
+
+        onValue(ref(db, "motyw"), (snap) => {
+          const th = snap.val();
+          if (th && THEME_META[th]) {
+            setTheme(th, null, false);
+          }
+        });
 
         onValue(ref(db, "skladniki"), (snap) => {
           const data = snap.val();
@@ -2222,6 +2887,7 @@
             renderBottlesStrip();
             buildPumpConfigEditor();
             buildPumpInputs();
+            renderDrinks();
           }
         });
 
@@ -2229,6 +2895,7 @@
           const data = snap.val();
           orderQueue = Array.isArray(data) ? data : (data ? Object.values(data) : []);
           renderQueue();
+          if (orderQueue.length > 0 && !activeOrderId) processQueueNext();
         });
 
         onValue(ref(db, "receptury"), (snap) => {
