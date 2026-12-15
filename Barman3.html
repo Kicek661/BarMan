@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Barman • Panel Sterowania</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070d14;
+      --bg-card: rgba(15, 25, 38, 0.74);
+      --bg-input: rgba(7, 13, 20, 0.78);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(45, 212, 191, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #2dd4bf;
+      --cyan-2: #38bdf8;
+      --cyan-glow: rgba(45, 212, 191, 0.25);
+      --amber: #fbbf24;
+      --amber-2: #f97316;
+      --amber-glow: rgba(251, 191, 36, 0.25);
+      --emerald: #10b981;
+      --glow-1: rgba(45, 212, 191, 0.16);
+      --glow-2: rgba(251, 146, 60, 0.14);
+      --glow-3: rgba(56, 189, 248, 0.10);
+    }
+
+    body[data-theme="sunset"] {
+      --bg-base: #14090d;
+      --bg-card: rgba(34, 16, 24, 0.74);
+      --bg-input: rgba(18, 8, 12, 0.8);
+      --border: rgba(255, 228, 214, 0.11);
+      --border-hover: rgba(251, 146, 60, 0.5);
+      --muted: #cbb5be;
+      --cyan: #fb923c;
+      --cyan-2: #f43f5e;
+      --cyan-glow: rgba(251, 146, 60, 0.28);
+      --amber: #fde047;
+      --amber-2: #f59e0b;
+      --amber-glow: rgba(253, 224, 71, 0.24);
+      --glow-1: rgba(251, 113, 133, 0.18);
+      --glow-2: rgba(251, 146, 60, 0.17);
+      --glow-3: rgba(250, 204, 21, 0.10);
+    }
+
+    body[data-theme="cyber"] {
+      --bg-base: #090614;
+      --bg-card: rgba(20, 14, 38, 0.76);
+      --bg-input: rgba(10, 7, 22, 0.82);
+      --border: rgba(192, 132, 252, 0.14);
+      --border-hover: rgba(217, 70, 239, 0.52);
+      --muted: #a59ec2;
+      --cyan: #e879f9;
+      --cyan-2: #818cf8;
+      --cyan-glow: rgba(232, 121, 249, 0.28);
+      --amber: #22d3ee;
+      --amber-2: #3b82f6;
+      --amber-glow: rgba(34, 211, 238, 0.26);
+      --glow-1: rgba(217, 70, 239, 0.17);
+      --glow-2: rgba(34, 211, 238, 0.14);
+      --glow-3: rgba(129, 140, 248, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--glow-1) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, var(--glow-2) 0%, transparent 38%),
+        radial-gradient(circle at 50% 95%, var(--glow-3) 0%, transparent 46%);
+      color: var(--text);
+      padding: 20px 16px 46px;
+      transition: background-color 0.35s ease, color 0.25s ease;
+    }
+
+    /* DEKORACYJNE MOTYWY W TLE (PALMA, DRINKI, SZOTY) */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-glyph {
+      position: absolute;
+      user-select: none;
+      opacity: 0.065;
+      filter: blur(0.4px) saturate(1.1);
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .bg-glyph.palm {
+      top: -24px;
+      right: -28px;
+      font-size: clamp(7.5rem, 22vw, 13rem);
+      transform: rotate(14deg);
+      animation-delay: 0s;
+    }
+
+    .bg-glyph.drink-1 {
+      bottom: 8%;
+      left: -18px;
+      font-size: clamp(5.5rem, 16vw, 9.5rem);
+      transform: rotate(-16deg);
+      animation-delay: -2.5s;
+    }
+
+    .bg-glyph.drink-2 {
+      top: 42%;
+      right: -12px;
+      font-size: clamp(4.5rem, 13vw, 7.5rem);
+      transform: rotate(12deg);
+      animation-delay: -5s;
+    }
+
+    .bg-glyph.shot-g {
+      bottom: -14px;
+      right: 14%;
+      font-size: clamp(4rem, 12vw, 6.8rem);
+      transform: rotate(-10deg);
+      animation-delay: -7s;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-10px) rotate(var(--rot, 0deg)); }
+    }
+
+    .bg-glyph.palm { --rot: 14deg; }
+    .bg-glyph.drink-1 { --rot: -16deg; }
+    .bg-glyph.drink-2 { --rot: 12deg; }
+    .bg-glyph.shot-g { --rot: -10deg; }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--cyan-glow), var(--amber-glow));
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+
+    .badge.online {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .badge.online .dot {
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    /* PASEK SKŁADNIKÓW POMPEK */
+    .ingredients-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 9px 13px;
+      margin-bottom: 16px;
+    }
+
+    .ingredients-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .ing-tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    .ing-tag strong {
+      color: var(--cyan);
+      margin-right: 3px;
+    }
+
+    .btn-edit-ing {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-edit-ing:hover {
+      border-color: var(--cyan);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    /* STATUS BANNER */
+    .status-banner {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .status-banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--cyan), var(--amber));
+    }
+
+    .status-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .status-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .status-text span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* TABS */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(10, 15, 24, 0.78);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 10px 6px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+      color: var(--text);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* DRINK CARDS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .drink-card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .drink-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    .drink-card.is-shot:hover {
+      border-color: var(--amber);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+    }
+
+    .pill.shot {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+
+    .total-time {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .drink-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .pumps-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pump-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .pump-row .ing-name {
+      min-width: 58px;
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--cyan-2));
+    }
+
+    .is-shot .bar-fill {
+      background: linear-gradient(90deg, var(--amber), var(--amber-2));
+    }
+
+    .pump-row .ml-val {
+      min-width: 66px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .btn-pour {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      color: #061018;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--cyan-glow);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-pour.shot {
+      background: linear-gradient(135deg, var(--amber), var(--amber-2));
+      color: #160f04;
+      box-shadow: 0 6px 18px var(--amber-glow);
+    }
+
+    .btn-pour:hover { filter: brightness(1.07); }
+    .btn-pour:active { transform: scale(0.97); }
+
+    .btn-del {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.22);
+      color: #fda4af;
+      padding: 7px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* FORMULARZE I KONFIGURACJA */
+    .form-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .form-card h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .form-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-glow);
+    }
+
+    .shot-size-box {
+      display: none;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .shot-size-box.visible { display: block; }
+
+    .shot-size-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .chip.shot-chip:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .pumps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pump-input-box {
+      background: rgba(10, 15, 24, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .pump-input-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+
+    .pump-input-head strong {
+      color: var(--cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pump-input-head span {
+      color: var(--muted);
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .ml-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ml-input-wrap input {
+      padding: 9px 10px;
+      font-weight: 700;
+    }
+
+    .ms-preview {
+      font-size: 0.73rem;
+      color: var(--cyan);
+      font-weight: 700;
+      white-space: nowrap;
+      min-width: 54px;
+      text-align: right;
+    }
+
+    .btn-save {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.5;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    /* STATYSTYKI */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-box.shots .num {
+      background: linear-gradient(135deg, var(--amber), var(--amber-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-box.today .num {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .history-header {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .history-list {
+      list-style: none;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .history-list li {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      gap: 10px;
+    }
+
+    .history-list li:last-child { border-bottom: none; }
+
+    .hist-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+      background: rgba(45, 212, 191, 0.14);
+      color: var(--cyan);
+    }
+
+    .hist-tag.shot {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--amber);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .pumps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-theme="tropical">
+  <!-- DEKORACJE W TLE: PALMA, DRINKI, SZOT -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-glyph palm">🌴</div>
+    <div class="bg-glyph drink-1">🍹</div>
+    <div class="bg-glyph drink-2">🍸</div>
+    <div class="bg-glyph shot-g">🥃</div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🌴</div>
+        <div>
+          <h1>Palm &amp; Pour Bar</h1>
+          <p>100 ml = 4.0 s (40 ms/ml) • Arduino R4 WiFi</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="theme-switcher" title="Wybierz motyw tła">
+          <button type="button" class="theme-btn active" data-theme-btn="tropical" onclick="setTheme('tropical', this)">🌴 Tropik</button>
+          <button type="button" class="theme-btn" data-theme-btn="sunset" onclick="setTheme('sunset', this)">🌅 Zachód</button>
+          <button type="button" class="theme-btn" data-theme-btn="cyber" onclick="setTheme('cyber', this)">🔮 Neon</button>
+        </div>
+
+        <div id="connBadge" class="badge">
+          <span class="dot"></span>
+          <span id="connText">Tryb Demo</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PODGLĄD I SZYBKA ZMIANA SKŁADNIKÓW NA POMPKACH 1-6 -->
+    <div class="ingredients-strip">
+      <div id="ingredientsStripChips" class="ingredients-chips"></div>
+      <button type="button" class="btn-edit-ing" onclick="switchTab('pumps')">🧪 Zmień składniki</button>
+    </div>
+
+    <div class="status-banner">
+      <div class="status-icon" id="statusEmoji">🍹</div>
+      <div class="status-text">
+        <strong id="statusTitle">Gotowy do pracy</strong>
+        <span id="statusDesc">Postaw naczynie i wybierz drinka lub szota poniżej</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="menu" onclick="switchTab('menu', this)">🍹 Nalewanie</button>
+      <button type="button" class="tab-btn" data-tab="creator" onclick="switchTab('creator', this)">➕ Nowy przepis</button>
+      <button type="button" class="tab-btn" data-tab="pumps" onclick="switchTab('pumps', this)">🧪 Pompki (1–6)</button>
+      <button type="button" class="tab-btn" data-tab="stats" onclick="switchTab('stats', this)">📊 Statystyki</button>
+    </div>
+
+    <!-- ZAKŁADKA 1: NALEWANIE -->
+    <div id="tab-menu" class="section active">
+      <div id="drinksGrid" class="grid"></div>
+    </div>
+
+    <!-- ZAKŁADKA 2: KREATOR WŁASNYCH RECEPTUR -->
+    <div id="tab-creator" class="section">
+      <div class="form-card">
+        <h2>Stwórz własny przepis</h2>
+        <p class="form-sub">Wybierz ilość w mililitrach (100 ml = 4 s) oraz rozmiar kieliszka przy szotach.</p>
+
+        <div class="form-group">
+          <label for="recName">Nazwa na ekran LCD (max 15 znaków)</label>
+          <input type="text" id="recName" maxlength="15" placeholder="np. Cuba Libre albo Wódka + Cola" />
+        </div>
+
+        <div class="form-group">
+          <label for="recVessel">Wymagane naczynie (czujnik na Slave)</label>
+          <select id="recVessel" onchange="toggleShotUI()">
+            <option value="SZKLANKA">🥃 Szklanka (czujnik A0)</option>
+            <option value="KIELISZEK">🥂 Kieliszek (czujnik A1 • Szot)</option>
+          </select>
+        </div>
+
+        <div id="shotSizeBox" class="shot-size-box">
+          <div class="shot-size-title">🥂 Rozmiar kieliszka (dla wybranego składnika szota)</div>
+          <label for="shotPumpSelect">Którą pompką nalać szota?</label>
+          <select id="shotPumpSelect" style="margin-bottom: 10px;" onchange="syncShotPumpSelection()"></select>
+
+          <label for="shotMl">Pojemność kieliszka (ml)</label>
+          <div class="ml-input-wrap">
+            <input type="number" id="shotMl" value="25" min="0" step="5" oninput="syncShotFromMl()" />
+            <span class="ms-preview" id="shotMsPreview">1000 ms</span>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="chip shot-chip" onclick="setShotMl(25)">25 ml (1.0s)</button>
+            <button type="button" class="chip shot-chip" onclick="setShotMl(30)">30 ml (1.2s)</button>
+            <button type="button" class="chip shot-chip" onclick="setShotMl(40)">40 ml (1.6s)</button>
+            <button type="button" class="chip shot-chip" onclick="setShotMl(50)">50 ml (2.0s)</button>
+          </div>
+        </div>
+
+        <div id="drinkPumpsGrid" class="pumps-grid"></div>
+
+        <button type="button" class="btn-save" onclick="addCustomRecipe()">💾 Zapisz recepturę</button>
+
+        <div class="hint">
+          💡 Przelicznik oparty o wydajność 100 ml = 4000 ms (40 ms na 1 ml). Przed startem Arduino sprawdzi naczynie (A0/A1) oraz czujniki poziomu płynów.
+        </div>
+      </div>
+    </div>
+
+    <!-- ZAKŁADKA 3: KONFIGURACJA SKŁADNIKÓW NA POMPKACH 1-6 -->
+    <div id="tab-pumps" class="section">
+      <div class="form-card">
+        <h2>Co znajduje się pod każdą pompką?</h2>
+        <p class="form-sub">Ustaw własne nazwy (np. Wódka, Sok, Cola, Gin) – zaktualizują się w całym panelu.</p>
+
+        <div id="pumpNamesEditor" class="pumps-grid"></div>
+
+        <button type="button" class="btn-save" onclick="savePumpNames()">✅ Zapisz nazwy składników</button>
+
+        <div class="hint">
+          🧪 Kliknij dowolną gotową etykietę (Wódka, Sok, Cola...) lub wpisz własną nazwę. Fizyczne piny 4–9 oraz czujniki A0–A4 na płytce Master pozostają bez zmian.
+        </div>
+      </div>
+    </div>
+
+    <!-- ZAKŁADKA 4: STATYSTYKI -->
+    <div id="tab-stats" class="section">
+      <div class="stats-row">
+        <div class="stat-box today">
+          <div class="num" id="statToday">0</div>
+          <div class="lbl">Dzisiaj</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="statDrinks">0</div>
+          <div class="lbl">Drinki łącznie</div>
+        </div>
+        <div class="stat-box shots">
+          <div class="num" id="statShots">0</div>
+          <div class="lbl">Szoty łącznie</div>
+        </div>
+      </div>
+
+      <div class="history-header">Ostatnie wydane pozycje</div>
+      <ul id="historyList" class="history-list">
+        <li><span>Brak zapisanych nalewań</span><span>-</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const MS_PER_ML = 40; // 100 ml = 4000 ms (4 s)
+    const mlToMs = (ml) => Math.max(0, Math.round((Number(ml) || 0) * MS_PER_ML));
+    const msToMl = (ms) => Math.round((Number(ms) || 0) / MS_PER_ML);
+
+    const defaultPumpNames = ["Wódka", "Sok", "Cola", "Gin", "Tonik", "Likier"];
+    const quickIngredientPresets = ["Wódka", "Sok", "Cola", "Gin", "Tonik", "Rum", "Likier", "Woda"];
+
+    const defaultRecipes = [
+      { id: "def1", name: "Receptura 1", vessel: "SZKLANKA", times: [2000, 0, 3000, 0, 0, 0], builtin: true },
+      { id: "def2", name: "Receptura 2", vessel: "SZKLANKA", times: [1500, 2000, 0, 4000, 3000, 0], builtin: true },
+      { id: "def3", name: "Receptura 3", vessel: "SZKLANKA", times: [1000, 2000, 3000, 4000, 5000, 6000], builtin: true },
+      { id: "def4", name: "Szot 50 ml", vessel: "KIELISZEK", times: [0, 0, 0, 0, 0, 2000], builtin: true }
+    ];
+
+    let pumpNames = [...defaultPumpNames];
+    let customRecipes = [];
+    let historyLogs = [];
+    let activeShotPumpIndex = 5; // 0..5 (domyślnie Pompka 6)
+    let toastTimer = null;
+
+    try {
+      const savedNames = JSON.parse(localStorage.getItem("barman_pump_names") || "null");
+      if (Array.isArray(savedNames) && savedNames.length === 6) {
+        pumpNames = savedNames.map((n, i) => (String(n || "").trim() || defaultPumpNames[i]));
+      }
+      customRecipes = JSON.parse(localStorage.getItem("barman_recipes") || "[]");
+      historyLogs = JSON.parse(localStorage.getItem("barman_history") || "[]");
+    } catch (e) {
+      pumpNames = [...defaultPumpNames];
+      customRecipes = [];
+      historyLogs = [];
+    }
+
+    window.onOrderHook = null;
+    window.onAddRecipeHook = null;
+    window.onDeleteRecipeHook = null;
+    window.onSavePumpNamesHook = null;
+
+    function setTheme(themeName, btn) {
+      document.body.setAttribute("data-theme", themeName);
+      document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
+      const target = btn || document.querySelector(`.theme-btn[data-theme-btn="${themeName}"]`);
+      if (target) target.classList.add("active");
+      try {
+        localStorage.setItem("barman_theme", themeName);
+      } catch (e) {}
+    }
+
+    function renderIngredientsStrip() {
+      const wrap = document.getElementById("ingredientsStripChips");
+      if (!wrap) return;
+      wrap.innerHTML = pumpNames
+        .map((name, idx) => `<span class="ing-tag"><strong>P${idx + 1}:</strong>${escapeHtml(name)}</span>`)
+        .join("");
+    }
+
+    function buildPumpNamesEditor() {
+      const editor = document.getElementById("pumpNamesEditor");
+      if (!editor) return;
+      editor.innerHTML = "";
+
+      const hwHints = ["pin 4 • A0", "pin 5 • A1", "pin 6 • A2", "pin 7 • A3", "pin 8 • A4", "pin 9 • Szot"];
+
+      pumpNames.forEach((name, idx) => {
+        const i = idx + 1;
+        const box = document.createElement("div");
+        box.className = "pump-input-box";
+
+        const chipsHtml = quickIngredientPresets
+          .map(
+            (preset) =>
+              `<button type="button" class="chip" onclick="setPumpNamePreset(${idx}, '${preset}')">${preset}</button>`
+          )
+          .join("");
+
+        box.innerHTML = `
+          <div class="pump-input-head">
+            <strong>Pompka ${i}</strong>
+            <span>${hwHints[idx]}</span>
+          </div>
+          <input type="text" id="ingName${idx}" maxlength="14" value="${escapeAttr(name)}" placeholder="np. Wódka" />
+          <div class="chip-row">${chipsHtml}</div>
+        `;
+        editor.appendChild(box);
+      });
+    }
+
+    function setPumpNamePreset(idx, preset) {
+      const input = document.getElementById("ingName" + idx);
+      if (input) {
+        input.value = preset;
+        input.focus();
+      }
+    }
+
+    function savePumpNames() {
+      const updated = pumpNames.map((oldName, idx) => {
+        const val = (document.getElementById("ingName" + idx)?.value || "").trim();
+        return val || defaultPumpNames[idx] || `Pompka ${idx + 1}`;
+      });
+
+      pumpNames = updated;
+      try {
+        localStorage.setItem("barman_pump_names", JSON.stringify(pumpNames));
+      } catch (e) {}
+
+      if (typeof window.onSavePumpNamesHook === "function") {
+        window.onSavePumpNamesHook(pumpNames);
+      }
+
+      renderIngredientsStrip();
+      buildPumpInputs();
+      populateShotPumpSelect();
+      toggleShotUI();
+      renderDrinks();
+      showToast("🧪 Zapisano składniki pompek!");
+    }
+
+    function populateShotPumpSelect() {
+      const sel = document.getElementById("shotPumpSelect");
+      if (!sel) return;
+      sel.innerHTML = pumpNames
+        .map((name, idx) => `<option value="${idx}">Pompka ${idx + 1} — ${escapeHtml(name)} (pin ${4 + idx})</option>`)
+        .join("");
+      sel.value = String(activeShotPumpIndex);
+    }
+
+    function syncShotPumpSelection() {
+      const sel = document.getElementById("shotPumpSelect");
+      if (!sel) return;
+      activeShotPumpIndex = parseInt(sel.value, 10) || 0;
+      syncShotFromMl();
+    }
+
+    function buildPumpInputs() {
+      const wrap = document.getElementById("drinkPumpsGrid");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+
+      const hwHints = ["pin 4 • A0", "pin 5 • A1", "pin 6 • A2", "pin 7 • A3", "pin 8 • A4", "pin 9"];
+
+      pumpNames.forEach((ingName, idx) => {
+        const i = idx + 1;
+        const box = document.createElement("div");
+        box.className = "pump-input-box";
+        box.id = "boxPump" + i;
+
+        box.innerHTML = `
+          <div class="pump-input-head">
+            <strong>${escapeHtml(ingName)} (ml)</strong>
+            <span>P${i} • ${hwHints[idx]}</span>
+          </div>
+          <div class="ml-input-wrap">
+            <input type="number" id="pMl${i}" value="0" min="0" step="5" oninput="updatePumpPreview(${i})" />
+            <span class="ms-preview" id="pMs${i}">0 ms</span>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="chip" onclick="setPumpMl(${i}, 10)">10 ml</button>
+            <button type="button" class="chip" onclick="setPumpMl(${i}, 50)">50 ml</button>
+            <button type="button" class="chip" onclick="setPumpMl(${i}, 100)">100 ml</button>
+          </div>
+        `;
+        wrap.appendChild(box);
+      });
+    }
+
+    function updatePumpPreview(i) {
+      const ml = Math.max(0, parseInt(document.getElementById("pMl" + i).value, 10) || 0);
+      const ms = mlToMs(ml);
+      document.getElementById("pMs" + i).textContent = ms + " ms";
+      if ((i - 1) === activeShotPumpIndex) {
+        document.getElementById("shotMl").value = ml;
+        document.getElementById("shotMsPreview").textContent = ms + " ms";
+      }
+    }
+
+    function setPumpMl(i, ml) {
+      document.getElementById("pMl" + i).value = ml;
+      updatePumpPreview(i);
+    }
+
+    function setShotMl(ml) {
+      document.getElementById("shotMl").value = ml;
+      syncShotFromMl();
+    }
+
+    function syncShotFromMl() {
+      const ml = Math.max(0, parseInt(document.getElementById("shotMl").value, 10) || 0);
+      const ms = mlToMs(ml);
+      document.getElementById("shotMsPreview").textContent = ms + " ms";
+      const pumpNum = activeShotPumpIndex + 1;
+      const pMlEl = document.getElementById("pMl" + pumpNum);
+      const pMsEl = document.getElementById("pMs" + pumpNum);
+      if (pMlEl) pMlEl.value = ml;
+      if (pMsEl) pMsEl.textContent = ms + " ms";
+    }
+
+    function toggleShotUI() {
+      const vessel = document.getElementById("recVessel").value;
+      const isShot = vessel === "KIELISZEK";
+      document.getElementById("shotSizeBox").classList.toggle("visible", isShot);
+
+      for (let i = 1; i <= 6; i++) {
+        const box = document.getElementById("boxPump" + i);
+        if (box) {
+          box.style.display = isShot && (i - 1) !== activeShotPumpIndex ? "none" : "block";
+        }
+      }
+      if (isShot) {
+        syncShotFromMl();
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+
+      const targetSection = document.getElementById("tab-" + tabName);
+      if (targetSection) targetSection.classList.add("active");
+
+      const targetBtn = btn || document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+      if (targetBtn) targetBtn.classList.add("active");
+    }
+
+    function renderDrinks() {
+      const grid = document.getElementById("drinksGrid");
+      if (!grid) return;
+
+      grid.innerHTML = "";
+      const all = [...defaultRecipes, ...customRecipes];
+
+      all.forEach((rec) => {
+        const isShot = rec.vessel === "KIELISZEK";
+        const times = rec.times || [0, 0, 0, 0, 0, 0];
+        const maxTime = Math.max(...times, 1);
+        const totalMl = times.reduce((acc, t) => acc + msToMl(t), 0);
+
+        const card = document.createElement("div");
+        card.className = "drink-card" + (isShot ? " is-shot" : "");
+
+        const headerInfo = document.createElement("div");
+
+        const topRow = document.createElement("div");
+        topRow.className = "card-top";
+
+        const pill = document.createElement("span");
+        pill.className = "pill" + (isShot ? " shot" : "");
+        pill.textContent = isShot ? "🥂 Kieliszek (A1)" : "🥃 Szklanka (A0)";
+
+        const totalBadge = document.createElement("span");
+        totalBadge.className = "total-time";
+        totalBadge.textContent = `${totalMl} ml • ${(Math.max(...times, 0) / 1000).toFixed(1)}s`;
+
+        topRow.appendChild(pill);
+        topRow.appendChild(totalBadge);
+
+        const title = document.createElement("h3");
+        title.textContent = rec.name;
+
+        const barsWrap = document.createElement("div");
+        barsWrap.className = "pumps-bars";
+
+        times.forEach((t, idx) => {
+          if (t > 0) {
+            const row = document.createElement("div");
+            row.className = "pump-row";
+
+            const ingLabel = document.createElement("span");
+            ingLabel.className = "ing-name";
+            ingLabel.title = `Pompka ${idx + 1}: ${pumpNames[idx]}`;
+            ingLabel.textContent = pumpNames[idx] || `P${idx + 1}`;
+
+            const track = document.createElement("div");
+            track.className = "bar-track";
+
+            const fill = document.createElement("div");
+            fill.className = "bar-fill";
+            fill.style.width = Math.max(12, Math.round((t / maxTime) * 100)) + "%";
+            track.appendChild(fill);
+
+            const val = document.createElement("span");
+            val.className = "ml-val";
+            val.textContent = `${msToMl(t)} ml (${(t / 1000).toFixed(1)}s)`;
+
+            row.appendChild(ingLabel);
+            row.appendChild(track);
+            row.appendChild(val);
+            barsWrap.appendChild(row);
+          }
+        });
+
+        headerInfo.appendChild(topRow);
+        headerInfo.appendChild(title);
+        headerInfo.appendChild(barsWrap);
+
+        const actionsDiv = document.createElement("div");
+        actionsDiv.className = "card-actions";
+
+        const pourBtn = document.createElement("button");
+        pourBtn.type = "button";
+        pourBtn.className = "btn-pour" + (isShot ? " shot" : "");
+        pourBtn.textContent = isShot ? `Nalej szota (${totalMl} ml)` : `Nalej drinka (${totalMl} ml)`;
+        pourBtn.addEventListener("click", () => orderDrink(rec));
+        actionsDiv.appendChild(pourBtn);
+
+        if (!rec.builtin) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-del";
+          delBtn.textContent = "Usuń przepis";
+          delBtn.addEventListener("click", () => deleteRecipe(rec.id));
+          actionsDiv.appendChild(delBtn);
+        }
+
+        card.appendChild(headerInfo);
+        card.appendChild(actionsDiv);
+        grid.appendChild(card);
+      });
+    }
+
+    function orderDrink(rec) {
+      const totalMl = (rec.times || []).reduce((acc, t) => acc + msToMl(t), 0);
+      document.getElementById("statusEmoji").textContent = rec.vessel === "KIELISZEK" ? "🥂" : "🍹";
+      document.getElementById("statusTitle").textContent = `Zlecono: ${rec.name} (${totalMl} ml)`;
+      document.getElementById("statusDesc").textContent = `Wymagane naczynie: ${rec.vessel} • Sprawdzanie czujników...`;
+      showToast(`🚀 Wysłano: ${rec.name} (${totalMl} ml)`);
+
+      const payload = {
+        nazwa: rec.name,
+        naczynie: rec.vessel,
+        objetoscMl: totalMl,
+        t1: rec.times[0] || 0,
+        t2: rec.times[1] || 0,
+        t3: rec.times[2] || 0,
+        t4: rec.times[3] || 0,
+        t5: rec.times[4] || 0,
+        t6: rec.times[5] || 0,
+        wykonano: false,
+        timestamp: Date.now()
+      };
+
+      if (typeof window.onOrderHook === "function") {
+        window.onOrderHook(payload);
+      } else {
+        const now = new Date();
+        historyLogs.push({
+          nazwa: rec.name,
+          naczynie: rec.vessel,
+          ml: totalMl,
+          data: now.toISOString().slice(0, 10),
+          godzina: now.toTimeString().slice(0, 5),
+          status: "OK (Demo)"
+        });
+        try {
+          localStorage.setItem("barman_history", JSON.stringify(historyLogs));
+        } catch (e) {}
+        renderStats();
+      }
+    }
+
+    function addCustomRecipe() {
+      const nameInput = document.getElementById("recName");
+      const vessel = document.getElementById("recVessel").value;
+      const name = nameInput.value.trim();
+
+      let times = [0, 0, 0, 0, 0, 0];
+
+      if (vessel === "KIELISZEK") {
+        const shotMl = Math.max(0, parseInt(document.getElementById("shotMl").value, 10) || 0);
+        times[activeShotPumpIndex] = mlToMs(shotMl);
+      } else {
+        for (let i = 1; i <= 6; i++) {
+          const ml = Math.max(0, parseInt(document.getElementById("pMl" + i).value, 10) || 0);
+          times[i - 1] = mlToMs(ml);
+        }
+      }
+
+      if (!name) {
+        showToast("⚠️ Wpisz nazwę przepisu!");
+        nameInput.focus();
+        return;
+      }
+      if (times.every((t) => t === 0)) {
+        showToast("⚠️ Wybierz ilość (ml) dla składnika lub kieliszka!");
+        return;
+      }
+
+      const newRec = { name, vessel, times };
+
+      if (typeof window.onAddRecipeHook === "function") {
+        window.onAddRecipeHook(newRec);
+      } else {
+        newRec.id = "loc_" + Date.now();
+        customRecipes.push(newRec);
+        try {
+          localStorage.setItem("barman_recipes", JSON.stringify(customRecipes));
+        } catch (e) {}
+        renderDrinks();
+      }
+
+      nameInput.value = "";
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById("pMl" + i).value = "0";
+        document.getElementById("pMs" + i).textContent = "0 ms";
+      }
+      setShotMl(25);
+      showToast(`✅ Dodano przepis: ${name}`);
+      switchTab("menu");
+    }
+
+    function deleteRecipe(id) {
+      if (typeof window.onDeleteRecipeHook === "function") {
+        window.onDeleteRecipeHook(id);
+      } else {
+        customRecipes = customRecipes.filter((r) => r.id !== id);
+        try {
+          localStorage.setItem("barman_recipes", JSON.stringify(customRecipes));
+        } catch (e) {}
+        renderDrinks();
+      }
+      showToast("🗑️ Usunięto przepis");
+    }
+
+    function renderStats() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const okLogs = historyLogs.filter((l) => !l.status || String(l.status).startsWith("OK"));
+
+      const todayCount = okLogs.filter((l) => l.data === todayStr).length;
+      const shotsCount = okLogs.filter((l) => l.naczynie === "KIELISZEK").length;
+      const drinksCount = okLogs.length - shotsCount;
+
+      document.getElementById("statToday").textContent = todayCount;
+      document.getElementById("statDrinks").textContent = drinksCount;
+      document.getElementById("statShots").textContent = shotsCount;
+
+      const list = document.getElementById("historyList");
+      if (!list) return;
+
+      if (historyLogs.length === 0) {
+        list.innerHTML = "<li><span>Brak zapisanych nalewań</span><span>-</span></li>";
+        return;
+      }
+
+      list.innerHTML = historyLogs
+        .slice()
+        .reverse()
+        .slice(0, 20)
+        .map((item) => {
+          const isShot = item.naczynie === "KIELISZEK";
+          const typ = isShot ? "Szot" : "Drink";
+          const mlText = item.ml ? ` • ${item.ml} ml` : "";
+          return `<li>
+            <div>
+              <strong>${escapeHtml(item.nazwa)}</strong>
+              <span class="hist-tag ${isShot ? "shot" : ""}">${typ}${mlText}</span>
+            </div>
+            <span style="color:var(--muted); font-size:0.78rem;">${item.data || ""} ${item.godzina || ""} • ${item.status || "OK"}</span>
+          </li>`;
+        })
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    try {
+      const savedTheme = localStorage.getItem("barman_theme");
+      if (savedTheme && ["tropical", "sunset", "cyber"].includes(savedTheme)) {
+        setTheme(savedTheme);
+      }
+    } catch (e) {}
+
+    renderIngredientsStrip();
+    buildPumpNamesEditor();
+    buildPumpInputs();
+    populateShotPumpSelect();
+    toggleShotUI();
+    renderDrinks();
+    renderStats();
+  </script>
+
+  <!-- OPCJONALNA INTEGRACJA Z FIREBASE -->
+  <script type="module">
+    const firebaseConfig = {
+      apiKey: "WKLEJ_API_KEY",
+      authDomain: "TWOJ-PROJEKT.firebaseapp.com",
+      databaseURL: "https://TWOJ-PROJEKT-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "TWOJ-PROJEKT",
+      storageBucket: "TWOJ-PROJEKT.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:000000000000"
+    };
+
+    const isFirebaseConfigured =
+      firebaseConfig.databaseURL &&
+      !firebaseConfig.databaseURL.includes("TWOJ-PROJEKT") &&
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.includes("WKLEJ_API_KEY");
+
+    if (isFirebaseConfigured) {
+      try {
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+        const { getDatabase, ref, push, set, onValue, remove } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const badge = document.getElementById("connBadge");
+        const connText = document.getElementById("connText");
+        badge.classList.add("online");
+        connText.textContent = "Firebase Online";
+
+        window.onOrderHook = (payload) => set(ref(db, "zlecenie"), payload);
+        window.onAddRecipeHook = (newRec) => push(ref(db, "receptury"), newRec);
+        window.onDeleteRecipeHook = (id) => remove(ref(db, `receptury/${id}`));
+        window.onSavePumpNamesHook = (names) => set(ref(db, "skladniki"), names);
+
+        onValue(ref(db, "skladniki"), (snap) => {
+          const data = snap.val();
+          if (Array.isArray(data) && data.length === 6) {
+            pumpNames = data.map((n, i) => String(n || "").trim() || defaultPumpNames[i]);
+            renderIngredientsStrip();
+            buildPumpNamesEditor();
+            buildPumpInputs();
+            populateShotPumpSelect();
+            toggleShotUI();
+            renderDrinks();
+          }
+        });
+
+        onValue(ref(db, "receptury"), (snap) => {
+          const data = snap.val();
+          customRecipes = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })) : [];
+          renderDrinks();
+        });
+
+        onValue(ref(db, "status"), (snap) => {
+          const st = snap.val();
+          if (!st) return;
+          document.getElementById("statusTitle").textContent = st.tytul || "Gotowy";
+          document.getElementById("statusDesc").textContent = st.opis || "";
+        });
+
+        onValue(ref(db, "historia"), (snap) => {
+          const data = snap.val();
+          historyLogs = data ? Object.values(data) : [];
+          renderStats();
+        });
+      } catch (err) {
+        console.warn("Błąd połączenia z Firebase:", err);
+      }
+    }
+  </script>
+</body>
+</html>
