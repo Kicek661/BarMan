@@ -3,72 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Barman • Panel Sterowania</title>
+  <title>Palm &amp; Campus Bar • Panel Sterowania</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #070d14;
-      --bg-card: rgba(15, 25, 38, 0.74);
-      --bg-input: rgba(7, 13, 20, 0.78);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(45, 212, 191, 0.45);
+      --bg-base: #061018;
+      --bg-card: rgba(13, 27, 42, 0.76);
+      --bg-input: rgba(6, 14, 24, 0.82);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hover: rgba(45, 212, 191, 0.52);
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #9bb0c7;
       --cyan: #2dd4bf;
       --cyan-2: #38bdf8;
-      --cyan-glow: rgba(45, 212, 191, 0.25);
+      --cyan-glow: rgba(45, 212, 191, 0.28);
       --amber: #fbbf24;
-      --amber-2: #f97316;
-      --amber-glow: rgba(251, 191, 36, 0.25);
+      --amber-2: #fb7185;
+      --amber-glow: rgba(251, 191, 36, 0.28);
       --emerald: #10b981;
-      --glow-1: rgba(45, 212, 191, 0.16);
-      --glow-2: rgba(251, 146, 60, 0.14);
-      --glow-3: rgba(56, 189, 248, 0.10);
+      --rose: #f43f5e;
+      --glow-1: rgba(45, 212, 191, 0.20);
+      --glow-2: rgba(251, 146, 60, 0.17);
+      --glow-3: rgba(56, 189, 248, 0.14);
+    }
+
+    body[data-theme="campus"] {
+      --bg-base: #090d1f;
+      --bg-card: rgba(20, 27, 56, 0.78);
+      --bg-input: rgba(10, 14, 34, 0.85);
+      --border: rgba(129, 140, 248, 0.18);
+      --border-hover: rgba(56, 189, 248, 0.55);
+      --muted: #a3b1d6;
+      --cyan: #38bdf8;
+      --cyan-2: #a855f7;
+      --cyan-glow: rgba(56, 189, 248, 0.30);
+      --amber: #facc15;
+      --amber-2: #fb923c;
+      --amber-glow: rgba(250, 204, 21, 0.28);
+      --glow-1: rgba(56, 189, 248, 0.20);
+      --glow-2: rgba(168, 85, 247, 0.18);
+      --glow-3: rgba(250, 204, 21, 0.12);
     }
 
     body[data-theme="sunset"] {
-      --bg-base: #14090d;
-      --bg-card: rgba(34, 16, 24, 0.74);
-      --bg-input: rgba(18, 8, 12, 0.8);
-      --border: rgba(255, 228, 214, 0.11);
-      --border-hover: rgba(251, 146, 60, 0.5);
-      --muted: #cbb5be;
+      --bg-base: #160910;
+      --bg-card: rgba(38, 17, 27, 0.78);
+      --bg-input: rgba(20, 8, 14, 0.84);
+      --border: rgba(255, 228, 214, 0.13);
+      --border-hover: rgba(251, 146, 60, 0.55);
+      --muted: #d1b5c0;
       --cyan: #fb923c;
       --cyan-2: #f43f5e;
-      --cyan-glow: rgba(251, 146, 60, 0.28);
+      --cyan-glow: rgba(251, 146, 60, 0.30);
       --amber: #fde047;
       --amber-2: #f59e0b;
-      --amber-glow: rgba(253, 224, 71, 0.24);
-      --glow-1: rgba(251, 113, 133, 0.18);
-      --glow-2: rgba(251, 146, 60, 0.17);
-      --glow-3: rgba(250, 204, 21, 0.10);
+      --amber-glow: rgba(253, 224, 71, 0.26);
+      --glow-1: rgba(251, 113, 133, 0.22);
+      --glow-2: rgba(251, 146, 60, 0.20);
+      --glow-3: rgba(250, 204, 21, 0.12);
     }
 
     body[data-theme="cyber"] {
-      --bg-base: #090614;
-      --bg-card: rgba(20, 14, 38, 0.76);
-      --bg-input: rgba(10, 7, 22, 0.82);
-      --border: rgba(192, 132, 252, 0.14);
-      --border-hover: rgba(217, 70, 239, 0.52);
-      --muted: #a59ec2;
+      --bg-base: #0b0618;
+      --bg-card: rgba(24, 15, 46, 0.80);
+      --bg-input: rgba(12, 7, 26, 0.86);
+      --border: rgba(217, 70, 239, 0.18);
+      --border-hover: rgba(232, 121, 249, 0.55);
+      --muted: #b0a4cf;
       --cyan: #e879f9;
-      --cyan-2: #818cf8;
-      --cyan-glow: rgba(232, 121, 249, 0.28);
+      --cyan-2: #6366f1;
+      --cyan-glow: rgba(232, 121, 249, 0.30);
       --amber: #22d3ee;
       --amber-2: #3b82f6;
-      --amber-glow: rgba(34, 211, 238, 0.26);
-      --glow-1: rgba(217, 70, 239, 0.17);
-      --glow-2: rgba(34, 211, 238, 0.14);
-      --glow-3: rgba(129, 140, 248, 0.12);
+      --amber-glow: rgba(34, 211, 238, 0.28);
+      --glow-1: rgba(217, 70, 239, 0.20);
+      --glow-2: rgba(34, 211, 238, 0.16);
+      --glow-3: rgba(99, 102, 241, 0.14);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -78,15 +97,15 @@
       min-height: 100vh;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 8%, var(--glow-1) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, var(--glow-2) 0%, transparent 38%),
-        radial-gradient(circle at 50% 95%, var(--glow-3) 0%, transparent 46%);
+        radial-gradient(circle at 12% 8%, var(--glow-1) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, var(--glow-2) 0%, transparent 40%),
+        radial-gradient(circle at 50% 95%, var(--glow-3) 0%, transparent 48%);
       color: var(--text);
-      padding: 20px 16px 46px;
+      padding: 18px 14px 56px;
       transition: background-color 0.35s ease, color 0.25s ease;
     }
 
-    /* DEKORACYJNE MOTYWY W TLE (PALMA, DRINKI, SZOTY) */
+    /* BOGATE DEKORACJE W TLE (BAR / WAKACJE / STUDIA) */
     .bg-decor {
       position: fixed;
       inset: 0;
@@ -98,67 +117,35 @@
     .bg-glyph {
       position: absolute;
       user-select: none;
-      opacity: 0.065;
-      filter: blur(0.4px) saturate(1.1);
+      opacity: 0.085;
       animation: floatSlow 9s ease-in-out infinite;
     }
 
-    .bg-glyph.palm {
-      top: -24px;
-      right: -28px;
-      font-size: clamp(7.5rem, 22vw, 13rem);
-      transform: rotate(14deg);
-      animation-delay: 0s;
-    }
-
-    .bg-glyph.drink-1 {
-      bottom: 8%;
-      left: -18px;
-      font-size: clamp(5.5rem, 16vw, 9.5rem);
-      transform: rotate(-16deg);
-      animation-delay: -2.5s;
-    }
-
-    .bg-glyph.drink-2 {
-      top: 42%;
-      right: -12px;
-      font-size: clamp(4.5rem, 13vw, 7.5rem);
-      transform: rotate(12deg);
-      animation-delay: -5s;
-    }
-
-    .bg-glyph.shot-g {
-      bottom: -14px;
-      right: 14%;
-      font-size: clamp(4rem, 12vw, 6.8rem);
-      transform: rotate(-10deg);
-      animation-delay: -7s;
-    }
+    .bg-glyph.g1 { top: -22px; right: -22px; font-size: clamp(7.5rem, 22vw, 13rem); --rot: 14deg; }
+    .bg-glyph.g2 { bottom: 6%; left: -18px; font-size: clamp(5.8rem, 17vw, 10rem); --rot: -15deg; animation-delay: -2s; }
+    .bg-glyph.g3 { top: 38%; right: -10px; font-size: clamp(4.8rem, 14vw, 8rem); --rot: 12deg; animation-delay: -4s; }
+    .bg-glyph.g4 { top: 18%; left: 3%; font-size: clamp(3.8rem, 11vw, 6.2rem); --rot: -12deg; animation-delay: -6s; }
+    .bg-glyph.g5 { bottom: -12px; right: 16%; font-size: clamp(4.4rem, 13vw, 7.2rem); --rot: 10deg; animation-delay: -7.5s; }
+    .bg-glyph.g6 { top: 66%; left: 44%; font-size: clamp(3.6rem, 10vw, 5.8rem); --rot: -8deg; animation-delay: -3.2s; }
 
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
-      50% { transform: translateY(-10px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-12px) rotate(var(--rot, 0deg)); }
     }
-
-    .bg-glyph.palm { --rot: 14deg; }
-    .bg-glyph.drink-1 { --rot: -16deg; }
-    .bg-glyph.drink-2 { --rot: 12deg; }
-    .bg-glyph.shot-g { --rot: -10deg; }
 
     .container {
       position: relative;
       z-index: 1;
-      max-width: 780px;
+      max-width: 840px;
       margin: 0 auto;
     }
 
-    /* HEADER */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
@@ -169,29 +156,30 @@
     }
 
     .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
       background: linear-gradient(135deg, var(--cyan-glow), var(--amber-glow));
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       display: grid;
       place-items: center;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
 
     .brand h1 {
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ffffff, var(--cyan));
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--amber));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .brand p {
-      font-size: 0.75rem;
+      font-size: 0.77rem;
       color: var(--muted);
+      font-weight: 500;
     }
 
     .header-right {
@@ -203,6 +191,7 @@
 
     .theme-switcher {
       display: inline-flex;
+      flex-wrap: wrap;
       background: var(--bg-card);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
@@ -216,7 +205,7 @@
       background: transparent;
       color: var(--muted);
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 600;
       padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
@@ -224,7 +213,7 @@
     }
 
     .theme-btn.active {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: var(--text);
     }
 
@@ -262,66 +251,136 @@
       animation: pulse 2s infinite;
     }
 
+    .btn-admin {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-admin.unlocked {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.35); opacity: 0.6; }
     }
 
-    /* PASEK SKŁADNIKÓW POMPEK */
+    /* STAN BUTELEK */
     .ingredients-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
       background: var(--bg-card);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 9px 13px;
-      margin-bottom: 16px;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
     }
 
-    .ingredients-chips {
+    .strip-top {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .ing-tag {
-      font-size: 0.73rem;
+    .strip-title {
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-    }
-
-    .ing-tag strong {
-      color: var(--cyan);
-      margin-right: 3px;
+      color: var(--muted);
     }
 
     .btn-edit-ing {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border);
       color: var(--text);
       font-size: 0.75rem;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 9px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .btn-edit-ing:hover {
-      border-color: var(--cyan);
-      background: rgba(255, 255, 255, 0.11);
+    .btn-edit-ing:hover { border-color: var(--cyan); }
+
+    .bottles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 8px;
     }
 
-    /* STATUS BANNER */
+    .bottle-pill {
+      background: rgba(6, 14, 24, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 9px;
+      font-size: 0.74rem;
+    }
+
+    .bottle-pill.low {
+      border-color: rgba(244, 63, 94, 0.6);
+      background: rgba(244, 63, 94, 0.12);
+    }
+
+    .bottle-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bottle-head span:first-child {
+      color: var(--cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bottle-head span:last-child {
+      color: #e2e8f0;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bottle-pill.low .bottle-head span:last-child {
+      color: #fda4af;
+    }
+
+    .bottle-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bottle-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      border-radius: 999px;
+    }
+
+    .bottle-pill.low .bottle-fill {
+      background: linear-gradient(90deg, var(--rose), #fb7185);
+    }
+
+    /* BANER STATUSU + STOP AWARYJNY */
+    .status-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     .status-banner {
       position: relative;
       overflow: hidden;
@@ -329,11 +388,10 @@
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 15px 18px;
-      margin-bottom: 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     }
 
@@ -347,39 +405,167 @@
       background: linear-gradient(180deg, var(--cyan), var(--amber));
     }
 
+    .status-banner.stopped::before {
+      background: var(--rose);
+    }
+
     .status-icon {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       flex-shrink: 0;
     }
 
     .status-text strong {
       display: block;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       margin-bottom: 2px;
     }
 
     .status-text span {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--muted);
     }
 
-    /* TABS */
+    .btn-stop {
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      background: linear-gradient(135deg, #e11d48, #9f1239);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 0 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.34);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn-stop:hover { filter: brightness(1.08); }
+    .btn-stop:active { transform: scale(0.96); }
+
+    /* PASEK GOŚCIA */
+    .guest-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .guest-input-wrap {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guest-input-wrap span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .guest-input-wrap input {
+      border: none;
+      background: transparent;
+      padding: 4px 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      box-shadow: none;
+    }
+
+    .btn-surprise {
+      border: none;
+      border-radius: 16px;
+      padding: 0 17px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #091118;
+      background: linear-gradient(135deg, var(--amber), var(--cyan));
+      cursor: pointer;
+      box-shadow: 0 8px 20px var(--amber-glow);
+      white-space: nowrap;
+      transition: transform 0.14s ease;
+    }
+
+    .btn-surprise:active { transform: scale(0.97); }
+
+    /* KOLEJKA ZAMÓWIEŃ */
+    .queue-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .queue-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .queue-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .queue-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .queue-chip.active-order {
+      border-color: var(--cyan);
+      background: rgba(45, 212, 191, 0.14);
+    }
+
+    .queue-chip button {
+      border: none;
+      background: rgba(244, 63, 94, 0.22);
+      color: #fda4af;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ZAKŁADKI */
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       background: rgba(10, 15, 24, 0.78);
       padding: 6px;
-      border-radius: 16px;
+      border-radius: 17px;
       border: 1px solid var(--border);
       margin-bottom: 20px;
     }
@@ -389,9 +575,9 @@
       color: var(--muted);
       border: none;
       padding: 10px 6px;
-      border-radius: 11px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -399,9 +585,9 @@
     .tab-btn:hover { color: var(--text); }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
       color: var(--text);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .section { display: none; animation: fadeIn 0.25s ease; }
@@ -412,10 +598,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* DRINK CARDS */
+    /* KARTY DRINKÓW */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 14px;
     }
 
@@ -424,7 +610,7 @@
       background: var(--bg-card);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -440,9 +626,7 @@
       box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38);
     }
 
-    .drink-card.is-shot:hover {
-      border-color: var(--amber);
-    }
+    .drink-card.is-shot:hover { border-color: var(--amber); }
 
     .card-top {
       display: flex;
@@ -456,32 +640,31 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.73rem;
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(45, 212, 191, 0.14);
+      background: rgba(45, 212, 191, 0.15);
       color: var(--cyan);
       border: 1px solid rgba(45, 212, 191, 0.28);
     }
 
     .pill.shot {
-      background: rgba(251, 191, 36, 0.14);
+      background: rgba(251, 191, 36, 0.15);
       color: var(--amber);
       border-color: rgba(251, 191, 36, 0.3);
     }
 
     .total-time {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 600;
       color: #e2e8f0;
       white-space: nowrap;
     }
 
     .drink-card h3 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-size: 1.16rem;
+      font-weight: 700;
       margin-bottom: 10px;
     }
 
@@ -495,24 +678,24 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
     .pump-row .ing-name {
       min-width: 58px;
-      max-width: 72px;
+      max-width: 74px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-weight: 700;
+      font-weight: 600;
       color: #e2e8f0;
     }
 
     .bar-track {
       flex: 1;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.07);
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -528,7 +711,7 @@
     }
 
     .pump-row .ml-val {
-      min-width: 66px;
+      min-width: 68px;
       text-align: right;
       font-variant-numeric: tabular-nums;
       color: #e2e8f0;
@@ -545,9 +728,9 @@
       width: 100%;
       padding: 12px;
       border: none;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.88rem;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 0.92rem;
       background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
       color: #061018;
       cursor: pointer;
@@ -565,17 +748,17 @@
     .btn-pour:active { transform: scale(0.97); }
 
     .btn-del {
-      background: rgba(244, 63, 94, 0.08);
-      border: 1px solid rgba(244, 63, 94, 0.22);
+      background: rgba(244, 63, 94, 0.09);
+      border: 1px solid rgba(244, 63, 94, 0.24);
       color: #fda4af;
       padding: 7px;
-      border-radius: 10px;
-      font-size: 0.75rem;
+      border-radius: 11px;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    /* FORMULARZE I KONFIGURACJA */
+    /* FORMULARZE */
     .form-card {
       background: var(--bg-card);
       backdrop-filter: blur(14px);
@@ -583,18 +766,19 @@
       border-radius: 22px;
       padding: 20px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      margin-bottom: 16px;
     }
 
     .form-card h2 {
-      font-size: 1.1rem;
-      font-weight: 800;
+      font-size: 1.14rem;
+      font-weight: 700;
       margin-bottom: 4px;
     }
 
     .form-sub {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .form-group { margin-bottom: 14px; }
@@ -609,14 +793,13 @@
 
     input, select {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--text);
       font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input:focus, select:focus {
@@ -626,9 +809,9 @@
 
     .shot-size-box {
       display: none;
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: 16px;
+      background: rgba(251, 191, 36, 0.09);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 17px;
       padding: 14px;
       margin-bottom: 16px;
     }
@@ -636,7 +819,7 @@
     .shot-size-box.visible { display: block; }
 
     .shot-size-title {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--amber);
       margin-bottom: 8px;
@@ -650,15 +833,14 @@
     }
 
     .chip {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #e2e8f0;
       padding: 5px 10px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .chip:hover {
@@ -675,13 +857,13 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .pump-input-box {
       background: rgba(10, 15, 24, 0.55);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 12px;
     }
 
@@ -689,7 +871,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       margin-bottom: 8px;
       gap: 6px;
     }
@@ -703,7 +885,7 @@
 
     .pump-input-head span {
       color: var(--muted);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       white-space: nowrap;
     }
 
@@ -719,21 +901,47 @@
     }
 
     .ms-preview {
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       color: var(--cyan);
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
-      min-width: 54px;
+      min-width: 62px;
       text-align: right;
+    }
+
+    .calib-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .calib-row small {
+      color: var(--muted);
+      font-size: 0.73rem;
+      grid-column: 1 / -1;
+    }
+
+    .btn-refill {
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-save {
       width: 100%;
       padding: 14px;
       border: none;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.96rem;
+      border-radius: 15px;
+      font-weight: 700;
+      font-size: 0.98rem;
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
       cursor: pointer;
@@ -741,17 +949,17 @@
     }
 
     .hint {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
       margin-top: 14px;
       line-height: 1.5;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 13px;
     }
 
-    /* STATYSTYKI */
+    /* STATYSTYKI + RANKING */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -763,14 +971,14 @@
       background: var(--bg-card);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 19px;
       padding: 16px 10px;
       text-align: center;
     }
 
     .stat-box .num {
-      font-size: 1.75rem;
-      font-weight: 800;
+      font-size: 1.85rem;
+      font-weight: 700;
       line-height: 1.1;
       margin-bottom: 4px;
       background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
@@ -791,13 +999,56 @@
     }
 
     .stat-box .lbl {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--muted);
     }
 
+    .ranking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .rank-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 14px 16px;
+    }
+
+    .rank-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--cyan);
+    }
+
+    .rank-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .rank-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .rank-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
     .history-header {
-      font-size: 0.85rem;
+      font-size: 0.87rem;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 10px;
@@ -809,7 +1060,7 @@
       background: var(--bg-card);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 19px;
       overflow: hidden;
     }
 
@@ -821,22 +1072,23 @@
       align-items: center;
       font-size: 0.85rem;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .history-list li:last-child { border-bottom: none; }
 
     .hist-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 600;
       padding: 2px 8px;
-      border-radius: 6px;
+      border-radius: 7px;
       margin-left: 6px;
-      background: rgba(45, 212, 191, 0.14);
+      background: rgba(45, 212, 191, 0.15);
       color: var(--cyan);
     }
 
     .hist-tag.shot {
-      background: rgba(251, 191, 36, 0.15);
+      background: rgba(251, 191, 36, 0.16);
       color: var(--amber);
     }
 
@@ -845,12 +1097,12 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(90px);
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.96);
       border: 1px solid var(--border-hover);
       color: var(--text);
       padding: 12px 18px;
-      border-radius: 14px;
-      font-size: 0.86rem;
+      border-radius: 15px;
+      font-size: 0.88rem;
       font-weight: 600;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
       opacity: 0;
@@ -865,8 +1117,10 @@
       opacity: 1;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 660px) {
       .tabs { grid-template-columns: repeat(2, 1fr); }
+      .ranking-grid { grid-template-columns: 1fr; }
+      .status-row, .guest-bar { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
@@ -876,30 +1130,35 @@
   </style>
 </head>
 <body data-theme="tropical">
-  <!-- DEKORACJE W TLE: PALMA, DRINKI, SZOT -->
+  <!-- PŁYWAJĄCE IKONY W TLE (ZMIENIAJĄ SIĘ RAZEM Z MOTYWEM: WAKACJE / STUDIA / BAR) -->
   <div class="bg-decor" aria-hidden="true">
-    <div class="bg-glyph palm">🌴</div>
-    <div class="bg-glyph drink-1">🍹</div>
-    <div class="bg-glyph drink-2">🍸</div>
-    <div class="bg-glyph shot-g">🥃</div>
+    <div id="bgG1" class="bg-glyph g1">🌴</div>
+    <div id="bgG2" class="bg-glyph g2">🍹</div>
+    <div id="bgG3" class="bg-glyph g3">🍍</div>
+    <div id="bgG4" class="bg-glyph g4">☀️</div>
+    <div id="bgG5" class="bg-glyph g5">🥥</div>
+    <div id="bgG6" class="bg-glyph g6">🍸</div>
   </div>
 
   <div class="container">
     <header>
       <div class="brand">
-        <div class="brand-icon">🌴</div>
+        <div id="brandLogo" class="brand-icon">🌴</div>
         <div>
-          <h1>Palm &amp; Pour Bar</h1>
-          <p>100 ml = 4.0 s (40 ms/ml) • Arduino R4 WiFi</p>
+          <h1 id="brandTitle">Palm &amp; Campus Bar</h1>
+          <p id="brandSubtitle">Wakacje • Akademik • Koktajle na kliknięcie</p>
         </div>
       </div>
 
       <div class="header-right">
-        <div class="theme-switcher" title="Wybierz motyw tła">
-          <button type="button" class="theme-btn active" data-theme-btn="tropical" onclick="setTheme('tropical', this)">🌴 Tropik</button>
-          <button type="button" class="theme-btn" data-theme-btn="sunset" onclick="setTheme('sunset', this)">🌅 Zachód</button>
-          <button type="button" class="theme-btn" data-theme-btn="cyber" onclick="setTheme('cyber', this)">🔮 Neon</button>
+        <div class="theme-switcher" title="Wybierz klimat baru">
+          <button type="button" class="theme-btn active" data-theme-btn="tropical" onclick="setTheme('tropical', this)">🌴 Wakacje</button>
+          <button type="button" class="theme-btn" data-theme-btn="campus" onclick="setTheme('campus', this)">🎓 Studia</button>
+          <button type="button" class="theme-btn" data-theme-btn="sunset" onclick="setTheme('sunset', this)">🌅 Plaża</button>
+          <button type="button" class="theme-btn" data-theme-btn="cyber" onclick="setTheme('cyber', this)">🪩 Klub</button>
         </div>
+
+        <button type="button" id="adminBtn" class="btn-admin" onclick="toggleAdminMode()">🔒 Gość (PIN)</button>
 
         <div id="connBadge" class="badge">
           <span class="dot"></span>
@@ -908,41 +1167,69 @@
       </div>
     </header>
 
-    <!-- PODGLĄD I SZYBKA ZMIANA SKŁADNIKÓW NA POMPKACH 1-6 -->
+    <!-- STAN BUTELEK -->
     <div class="ingredients-strip">
-      <div id="ingredientsStripChips" class="ingredients-chips"></div>
-      <button type="button" class="btn-edit-ing" onclick="switchTab('pumps')">🧪 Zmień składniki</button>
+      <div class="strip-top">
+        <span class="strip-title">🍾 Stan butelek w barze (automatyczne odliczanie ml)</span>
+        <button type="button" class="btn-edit-ing" onclick="openAdminTab('pumps')">⚙️ Składniki / Butelki / Kalibracja</button>
+      </div>
+      <div id="bottlesGrid" class="bottles-grid"></div>
     </div>
 
-    <div class="status-banner">
-      <div class="status-icon" id="statusEmoji">🍹</div>
-      <div class="status-text">
-        <strong id="statusTitle">Gotowy do pracy</strong>
-        <span id="statusDesc">Postaw naczynie i wybierz drinka lub szota poniżej</span>
+    <!-- BANER STATUSU + STOP AWARYJNY -->
+    <div class="status-row">
+      <div id="statusBanner" class="status-banner">
+        <div class="status-icon" id="statusEmoji">🍹</div>
+        <div class="status-text">
+          <strong id="statusTitle">Bar otwarty — gotowy do nalewania</strong>
+          <span id="statusDesc">Wpisz imię, postaw naczynie i wybierz drinka lub szota</span>
+        </div>
+      </div>
+      <button type="button" class="btn-stop" onclick="emergencyStop()">🛑 STOP AWARYJNY</button>
+    </div>
+
+    <!-- IMIĘ GOŚCIA + ZASKOCZ MNIE -->
+    <div class="guest-bar">
+      <div class="guest-input-wrap">
+        <span>👤 Dla kogo:</span>
+        <input type="text" id="guestNameInput" maxlength="16" placeholder="Twoje imię / ksywka (np. Kuba)" />
+      </div>
+      <button type="button" class="btn-surprise" onclick="surpriseMe()">🎲 Zaskocz mnie</button>
+    </div>
+
+    <!-- KOLEJKA ZAMÓWIEŃ -->
+    <div class="queue-box">
+      <div class="queue-title">
+        <span>📋 Kolejka przy barze</span>
+        <span id="queueCountLbl">0 w kolejce</span>
+      </div>
+      <div id="queueList" class="queue-list">
+        <span style="font-size:0.8rem; color:var(--muted);">Brak oczekujących zamówień</span>
       </div>
     </div>
 
+    <!-- ZAKŁADKI -->
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="menu" onclick="switchTab('menu', this)">🍹 Nalewanie</button>
       <button type="button" class="tab-btn" data-tab="creator" onclick="switchTab('creator', this)">➕ Nowy przepis</button>
-      <button type="button" class="tab-btn" data-tab="pumps" onclick="switchTab('pumps', this)">🧪 Pompki (1–6)</button>
+      <button type="button" class="tab-btn" data-tab="pumps" onclick="switchTab('pumps', this)">🔒 Pompki &amp; Butelki</button>
       <button type="button" class="tab-btn" data-tab="stats" onclick="switchTab('stats', this)">📊 Statystyki</button>
     </div>
 
-    <!-- ZAKŁADKA 1: NALEWANIE -->
+    <!-- 1. NALEWANIE -->
     <div id="tab-menu" class="section active">
       <div id="drinksGrid" class="grid"></div>
     </div>
 
-    <!-- ZAKŁADKA 2: KREATOR WŁASNYCH RECEPTUR -->
+    <!-- 2. NOWY PRZEPIS -->
     <div id="tab-creator" class="section">
       <div class="form-card">
         <h2>Stwórz własny przepis</h2>
-        <p class="form-sub">Wybierz ilość w mililitrach (100 ml = 4 s) oraz rozmiar kieliszka przy szotach.</p>
+        <p class="form-sub">Wybierz ilość w mililitrach (przeliczaną wg kalibracji każdej pompki) lub rozmiar kieliszka.</p>
 
         <div class="form-group">
           <label for="recName">Nazwa na ekran LCD (max 15 znaków)</label>
-          <input type="text" id="recName" maxlength="15" placeholder="np. Cuba Libre albo Wódka + Cola" />
+          <input type="text" id="recName" maxlength="15" placeholder="np. Sesja Zdana albo Cuba Libre" />
         </div>
 
         <div class="form-group">
@@ -964,40 +1251,36 @@
             <span class="ms-preview" id="shotMsPreview">1000 ms</span>
           </div>
           <div class="chip-row">
-            <button type="button" class="chip shot-chip" onclick="setShotMl(25)">25 ml (1.0s)</button>
-            <button type="button" class="chip shot-chip" onclick="setShotMl(30)">30 ml (1.2s)</button>
-            <button type="button" class="chip shot-chip" onclick="setShotMl(40)">40 ml (1.6s)</button>
-            <button type="button" class="chip shot-chip" onclick="setShotMl(50)">50 ml (2.0s)</button>
+            <button type="button" class="chip shot-chip" onclick="setShotMl(25)">25 ml</button>
+            <button type="button" class="chip shot-chip" onclick="setShotMl(30)">30 ml</button>
+            <button type="button" class="chip shot-chip" onclick="setShotMl(40)">40 ml</button>
+            <button type="button" class="chip shot-chip" onclick="setShotMl(50)">50 ml</button>
           </div>
         </div>
 
         <div id="drinkPumpsGrid" class="pumps-grid"></div>
 
         <button type="button" class="btn-save" onclick="addCustomRecipe()">💾 Zapisz recepturę</button>
-
-        <div class="hint">
-          💡 Przelicznik oparty o wydajność 100 ml = 4000 ms (40 ms na 1 ml). Przed startem Arduino sprawdzi naczynie (A0/A1) oraz czujniki poziomu płynów.
-        </div>
       </div>
     </div>
 
-    <!-- ZAKŁADKA 3: KONFIGURACJA SKŁADNIKÓW NA POMPKACH 1-6 -->
+    <!-- 3. POMPKI, BUTELKI I KALIBRACJA (PIN 9999) -->
     <div id="tab-pumps" class="section">
       <div class="form-card">
-        <h2>Co znajduje się pod każdą pompką?</h2>
-        <p class="form-sub">Ustaw własne nazwy (np. Wódka, Sok, Cola, Gin) – zaktualizują się w całym panelu.</p>
+        <h2>Składniki, stan butelek i kalibracja pompek (PIN: 9999)</h2>
+        <p class="form-sub">Ustaw nazwę składnika, pojemność/stan butelki w ml oraz czas nalewania 100 ml w milisekundach.</p>
 
-        <div id="pumpNamesEditor" class="pumps-grid"></div>
+        <div id="pumpConfigEditor" class="pumps-grid"></div>
 
-        <button type="button" class="btn-save" onclick="savePumpNames()">✅ Zapisz nazwy składników</button>
+        <button type="button" class="btn-save" onclick="savePumpConfig()">✅ Zapisz konfigurację pompek</button>
 
         <div class="hint">
-          🧪 Kliknij dowolną gotową etykietę (Wódka, Sok, Cola...) lub wpisz własną nazwę. Fizyczne piny 4–9 oraz czujniki A0–A4 na płytce Master pozostają bez zmian.
+          🔐 Zmiany konfiguracji i usuwanie przepisów chroni PIN <strong>9999</strong>. Kalibracja <strong>4000 ms / 100 ml</strong> oznacza 40 ms na każdy 1 ml.
         </div>
       </div>
     </div>
 
-    <!-- ZAKŁADKA 4: STATYSTYKI -->
+    <!-- 4. STATYSTYKI + RANKING -->
     <div id="tab-stats" class="section">
       <div class="stats-row">
         <div class="stat-box today">
@@ -1014,6 +1297,21 @@
         </div>
       </div>
 
+      <div class="ranking-grid">
+        <div class="rank-card">
+          <h3>🏆 Top pozycje imprezy</h3>
+          <ul id="topDrinksList" class="rank-list">
+            <li><span>Brak danych</span><span>0</span></li>
+          </ul>
+        </div>
+        <div class="rank-card">
+          <h3>🥤 Wylane mililitry wg składnika</h3>
+          <ul id="topIngredientsList" class="rank-list">
+            <li><span>Brak danych</span><span>0 ml</span></li>
+          </ul>
+        </div>
+      </div>
+
       <div class="history-header">Ostatnie wydane pozycje</div>
       <ul id="historyList" class="history-list">
         <li><span>Brak zapisanych nalewań</span><span>-</span></li>
@@ -1024,9 +1322,36 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const MS_PER_ML = 40; // 100 ml = 4000 ms (4 s)
-    const mlToMs = (ml) => Math.max(0, Math.round((Number(ml) || 0) * MS_PER_ML));
-    const msToMl = (ms) => Math.round((Number(ms) || 0) / MS_PER_ML);
+    const ADMIN_PIN = "9999";
+    const DEFAULT_BOTTLE_ML = 1000;
+    const DEFAULT_MS_PER_100ML = 4000;
+
+    const THEME_META = {
+      tropical: {
+        logo: "🌴",
+        title: "Palm & Beach Bar",
+        subtitle: "Wakacje • Palma • Koktajle pod palmą",
+        glyphs: ["🌴", "🍹", "🍍", "☀️", "🥥", "🍸"]
+      },
+      campus: {
+        logo: "🎓",
+        title: "Akademik & Sesja Bar",
+        subtitle: "Studia • Integracja • Po zaliczeniu",
+        glyphs: ["🎓", "🍻", "🍕", "🎉", "📚", "⚡"]
+      },
+      sunset: {
+        logo: "🌅",
+        title: "Sunset Beach Club",
+        subtitle: "Zachód słońca • Lato • Zimne drinki",
+        glyphs: ["🌅", "🍸", "🌺", "🥂", "🍹", "🕶️"]
+      },
+      cyber: {
+        logo: "🪩",
+        title: "Neon Night Bar",
+        subtitle: "Klub • Muzyka • Nocna zmiana",
+        glyphs: ["🪩", "🍸", "🥃", "🍋", "🔥", "🎶"]
+      }
+    };
 
     const defaultPumpNames = ["Wódka", "Sok", "Cola", "Gin", "Tonik", "Likier"];
     const quickIngredientPresets = ["Wódka", "Sok", "Cola", "Gin", "Tonik", "Rum", "Likier", "Woda"];
@@ -1038,65 +1363,162 @@
       { id: "def4", name: "Szot 50 ml", vessel: "KIELISZEK", times: [0, 0, 0, 0, 0, 2000], builtin: true }
     ];
 
+    let isAdminUnlocked = false;
     let pumpNames = [...defaultPumpNames];
+    let pumpCalMs100 = [4000, 4000, 4000, 4000, 4000, 4000];
+    let bottleMaxMl = [1000, 1000, 1000, 1000, 1000, 1000];
+    let bottleRemMl = [1000, 1000, 1000, 1000, 1000, 1000];
     let customRecipes = [];
+    let orderQueue = [];
     let historyLogs = [];
-    let activeShotPumpIndex = 5; // 0..5 (domyślnie Pompka 6)
+    let activeShotPumpIndex = 5;
     let toastTimer = null;
 
     try {
       const savedNames = JSON.parse(localStorage.getItem("barman_pump_names") || "null");
       if (Array.isArray(savedNames) && savedNames.length === 6) {
-        pumpNames = savedNames.map((n, i) => (String(n || "").trim() || defaultPumpNames[i]));
+        pumpNames = savedNames.map((n, i) => String(n || "").trim() || defaultPumpNames[i]);
+      }
+      const savedCal = JSON.parse(localStorage.getItem("barman_cal_100ml") || "null");
+      if (Array.isArray(savedCal) && savedCal.length === 6) {
+        pumpCalMs100 = savedCal.map((v) => Math.max(200, parseInt(v, 10) || DEFAULT_MS_PER_100ML));
+      }
+      const savedMax = JSON.parse(localStorage.getItem("barman_bottle_max") || "null");
+      if (Array.isArray(savedMax) && savedMax.length === 6) {
+        bottleMaxMl = savedMax.map((v) => Math.max(50, parseInt(v, 10) || DEFAULT_BOTTLE_ML));
+      }
+      const savedRem = JSON.parse(localStorage.getItem("barman_bottle_rem") || "null");
+      if (Array.isArray(savedRem) && savedRem.length === 6) {
+        bottleRemMl = savedRem.map((v, i) => Math.max(0, Math.min(bottleMaxMl[i], parseInt(v, 10) ?? bottleMaxMl[i])));
       }
       customRecipes = JSON.parse(localStorage.getItem("barman_recipes") || "[]");
+      orderQueue = JSON.parse(localStorage.getItem("barman_queue") || "[]");
       historyLogs = JSON.parse(localStorage.getItem("barman_history") || "[]");
-    } catch (e) {
-      pumpNames = [...defaultPumpNames];
-      customRecipes = [];
-      historyLogs = [];
-    }
+      const savedGuest = localStorage.getItem("barman_guest_name") || "";
+      const gInput = document.getElementById("guestNameInput");
+      if (gInput && savedGuest) gInput.value = savedGuest;
+    } catch (e) {}
 
     window.onOrderHook = null;
+    window.onStopHook = null;
     window.onAddRecipeHook = null;
     window.onDeleteRecipeHook = null;
-    window.onSavePumpNamesHook = null;
+    window.onSaveConfigHook = null;
+    window.onQueueSyncHook = null;
+
+    function mlToMsPump(pumpIdx, ml) {
+      const cleanMl = Math.max(0, Number(ml) || 0);
+      const msPer100 = pumpCalMs100[pumpIdx] || DEFAULT_MS_PER_100ML;
+      return Math.round((cleanMl / 100) * msPer100);
+    }
+
+    function msToMlPump(pumpIdx, ms) {
+      const cleanMs = Math.max(0, Number(ms) || 0);
+      const msPer100 = pumpCalMs100[pumpIdx] || DEFAULT_MS_PER_100ML;
+      return Math.round((cleanMs / msPer100) * 100);
+    }
+
+    function ensureAdminAccess(actionLabel = "tej akcji") {
+      if (isAdminUnlocked) return true;
+      const entered = window.prompt(`Tryb Gościa — wpisz PIN Admina (4 cyfry), aby odblokować ${actionLabel}:`);
+      if (entered === null) return false;
+      if (entered.trim() === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        updateAdminButton();
+        showToast("🔓 Odblokowano tryb Admina");
+        return true;
+      }
+      showToast("❌ Nieprawidłowy PIN!");
+      return false;
+    }
+
+    function toggleAdminMode() {
+      if (isAdminUnlocked) {
+        isAdminUnlocked = false;
+        updateAdminButton();
+        showToast("🔒 Zablokowano tryb Admina (Gość)");
+        return;
+      }
+      ensureAdminAccess("panel ustawień");
+    }
+
+    function updateAdminButton() {
+      const btn = document.getElementById("adminBtn");
+      if (!btn) return;
+      if (isAdminUnlocked) {
+        btn.classList.add("unlocked");
+        btn.textContent = "🔓 Admin (9999)";
+      } else {
+        btn.classList.remove("unlocked");
+        btn.textContent = "🔒 Gość (PIN)";
+      }
+    }
+
+    function openAdminTab(tabName) {
+      if (ensureAdminAccess("konfigurację pompek")) {
+        switchTab(tabName);
+      }
+    }
 
     function setTheme(themeName, btn) {
+      const meta = THEME_META[themeName] || THEME_META.tropical;
       document.body.setAttribute("data-theme", themeName);
+
       document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
       const target = btn || document.querySelector(`.theme-btn[data-theme-btn="${themeName}"]`);
       if (target) target.classList.add("active");
-      try {
-        localStorage.setItem("barman_theme", themeName);
-      } catch (e) {}
+
+      const logoEl = document.getElementById("brandLogo");
+      const titleEl = document.getElementById("brandTitle");
+      const subEl = document.getElementById("brandSubtitle");
+      if (logoEl) logoEl.textContent = meta.logo;
+      if (titleEl) titleEl.textContent = meta.title;
+      if (subEl) subEl.textContent = meta.subtitle;
+
+      meta.glyphs.forEach((glyph, idx) => {
+        const el = document.getElementById("bgG" + (idx + 1));
+        if (el) el.textContent = glyph;
+      });
+
+      try { localStorage.setItem("barman_theme", themeName); } catch (e) {}
     }
 
-    function renderIngredientsStrip() {
-      const wrap = document.getElementById("ingredientsStripChips");
+    function renderBottlesStrip() {
+      const wrap = document.getElementById("bottlesGrid");
       if (!wrap) return;
       wrap.innerHTML = pumpNames
-        .map((name, idx) => `<span class="ing-tag"><strong>P${idx + 1}:</strong>${escapeHtml(name)}</span>`)
+        .map((name, idx) => {
+          const maxV = Math.max(50, bottleMaxMl[idx] || DEFAULT_BOTTLE_ML);
+          const remV = Math.max(0, Math.min(maxV, bottleRemMl[idx] ?? maxV));
+          const pct = Math.round((remV / maxV) * 100);
+          const isLow = remV <= Math.min(120, maxV * 0.15);
+          return `
+            <div class="bottle-pill ${isLow ? "low" : ""}">
+              <div class="bottle-head">
+                <span>P${idx + 1}: ${escapeHtml(name)}</span>
+                <span>${remV}/${maxV} ml</span>
+              </div>
+              <div class="bottle-bar">
+                <div class="bottle-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
         .join("");
     }
 
-    function buildPumpNamesEditor() {
-      const editor = document.getElementById("pumpNamesEditor");
+    function buildPumpConfigEditor() {
+      const editor = document.getElementById("pumpConfigEditor");
       if (!editor) return;
       editor.innerHTML = "";
-
       const hwHints = ["pin 4 • A0", "pin 5 • A1", "pin 6 • A2", "pin 7 • A3", "pin 8 • A4", "pin 9 • Szot"];
 
       pumpNames.forEach((name, idx) => {
         const i = idx + 1;
         const box = document.createElement("div");
         box.className = "pump-input-box";
-
         const chipsHtml = quickIngredientPresets
-          .map(
-            (preset) =>
-              `<button type="button" class="chip" onclick="setPumpNamePreset(${idx}, '${preset}')">${preset}</button>`
-          )
+          .map((preset) => `<button type="button" class="chip" onclick="setPumpNamePreset(${idx}, '${preset}')">${preset}</button>`)
           .join("");
 
         box.innerHTML = `
@@ -1104,49 +1526,78 @@
             <strong>Pompka ${i}</strong>
             <span>${hwHints[idx]}</span>
           </div>
-          <input type="text" id="ingName${idx}" maxlength="14" value="${escapeAttr(name)}" placeholder="np. Wódka" />
-          <div class="chip-row">${chipsHtml}</div>
+          <label style="margin-bottom:4px;">Nazwa składnika</label>
+          <input type="text" id="ingName${idx}" maxlength="14" value="${escapeAttr(name)}" />
+          <div class="chip-row" style="margin-bottom:10px;">${chipsHtml}</div>
+
+          <div class="calib-row">
+            <div>
+              <label style="margin-bottom:3px;">Czas na 100 ml (ms)</label>
+              <input type="number" id="calMs${idx}" min="200" step="100" value="${pumpCalMs100[idx]}" />
+            </div>
+            <div>
+              <label style="margin-bottom:3px;">Stan butelki (ml)</label>
+              <input type="number" id="remMl${idx}" min="0" step="10" value="${bottleRemMl[idx]}" />
+            </div>
+            <button type="button" class="btn-refill" style="margin-top:18px;" onclick="refillBottle(${idx})">Pełna</button>
+            <small>Pojemność max: <input type="number" id="maxMl${idx}" min="50" step="50" value="${bottleMaxMl[idx]}" style="display:inline-block; width:82px; padding:4px 7px; font-size:0.75rem;" /> ml</small>
+          </div>
         `;
         editor.appendChild(box);
       });
     }
 
     function setPumpNamePreset(idx, preset) {
-      const input = document.getElementById("ingName" + idx);
-      if (input) {
-        input.value = preset;
-        input.focus();
-      }
+      const el = document.getElementById("ingName" + idx);
+      if (el) { el.value = preset; el.focus(); }
     }
 
-    function savePumpNames() {
-      const updated = pumpNames.map((oldName, idx) => {
-        const val = (document.getElementById("ingName" + idx)?.value || "").trim();
-        return val || defaultPumpNames[idx] || `Pompka ${idx + 1}`;
-      });
+    function refillBottle(idx) {
+      const maxInput = document.getElementById("maxMl" + idx);
+      const remInput = document.getElementById("remMl" + idx);
+      const maxV = Math.max(50, parseInt(maxInput?.value, 10) || bottleMaxMl[idx] || DEFAULT_BOTTLE_ML);
+      if (maxInput) maxInput.value = maxV;
+      if (remInput) remInput.value = maxV;
+      showToast(`🍾 Ustawiono pełną butelkę dla Pompki ${idx + 1} (${maxV} ml)`);
+    }
 
-      pumpNames = updated;
-      try {
-        localStorage.setItem("barman_pump_names", JSON.stringify(pumpNames));
-      } catch (e) {}
+    function savePumpConfig() {
+      if (!ensureAdminAccess("zapis konfiguracji")) return;
 
-      if (typeof window.onSavePumpNamesHook === "function") {
-        window.onSavePumpNamesHook(pumpNames);
+      for (let idx = 0; idx < 6; idx++) {
+        const rawName = (document.getElementById("ingName" + idx)?.value || "").trim();
+        pumpNames[idx] = rawName || defaultPumpNames[idx];
+        pumpCalMs100[idx] = Math.max(200, parseInt(document.getElementById("calMs" + idx)?.value, 10) || DEFAULT_MS_PER_100ML);
+        bottleMaxMl[idx] = Math.max(50, parseInt(document.getElementById("maxMl" + idx)?.value, 10) || DEFAULT_BOTTLE_ML);
+        const rawRem = parseInt(document.getElementById("remMl" + idx)?.value, 10);
+        bottleRemMl[idx] = Math.max(0, Math.min(bottleMaxMl[idx], isNaN(rawRem) ? bottleMaxMl[idx] : rawRem));
       }
 
-      renderIngredientsStrip();
+      persistState();
+      if (typeof window.onSaveConfigHook === "function") {
+        window.onSaveConfigHook({
+          skladniki: pumpNames,
+          kalibracja100ml: pumpCalMs100,
+          butelkiStanMl: bottleRemMl,
+          butelkiMaxMl: bottleMaxMl
+        });
+      }
+
+      renderBottlesStrip();
+      buildPumpConfigEditor();
       buildPumpInputs();
       populateShotPumpSelect();
       toggleShotUI();
       renderDrinks();
-      showToast("🧪 Zapisano składniki pompek!");
+      renderStats();
+      showToast("✅ Zapisano składniki, stan butelek i kalibrację!");
     }
 
     function populateShotPumpSelect() {
       const sel = document.getElementById("shotPumpSelect");
       if (!sel) return;
       sel.innerHTML = pumpNames
-        .map((name, idx) => `<option value="${idx}">Pompka ${idx + 1} — ${escapeHtml(name)} (pin ${4 + idx})</option>`)
+        .map((name, idx) => `<option value="${idx}">Pompka ${idx + 1} — ${escapeHtml(name)} (${pumpCalMs100[idx]} ms/100ml)</option>`)
         .join("");
       sel.value = String(activeShotPumpIndex);
     }
@@ -1163,8 +1614,6 @@
       if (!wrap) return;
       wrap.innerHTML = "";
 
-      const hwHints = ["pin 4 • A0", "pin 5 • A1", "pin 6 • A2", "pin 7 • A3", "pin 8 • A4", "pin 9"];
-
       pumpNames.forEach((ingName, idx) => {
         const i = idx + 1;
         const box = document.createElement("div");
@@ -1174,7 +1623,7 @@
         box.innerHTML = `
           <div class="pump-input-head">
             <strong>${escapeHtml(ingName)} (ml)</strong>
-            <span>P${i} • ${hwHints[idx]}</span>
+            <span>P${i} • ${bottleRemMl[idx]} ml</span>
           </div>
           <div class="ml-input-wrap">
             <input type="number" id="pMl${i}" value="0" min="0" step="5" oninput="updatePumpPreview(${i})" />
@@ -1191,10 +1640,11 @@
     }
 
     function updatePumpPreview(i) {
+      const idx = i - 1;
       const ml = Math.max(0, parseInt(document.getElementById("pMl" + i).value, 10) || 0);
-      const ms = mlToMs(ml);
+      const ms = mlToMsPump(idx, ml);
       document.getElementById("pMs" + i).textContent = ms + " ms";
-      if ((i - 1) === activeShotPumpIndex) {
+      if (idx === activeShotPumpIndex) {
         document.getElementById("shotMl").value = ml;
         document.getElementById("shotMsPreview").textContent = ms + " ms";
       }
@@ -1212,7 +1662,7 @@
 
     function syncShotFromMl() {
       const ml = Math.max(0, parseInt(document.getElementById("shotMl").value, 10) || 0);
-      const ms = mlToMs(ml);
+      const ms = mlToMsPump(activeShotPumpIndex, ml);
       document.getElementById("shotMsPreview").textContent = ms + " ms";
       const pumpNum = activeShotPumpIndex + 1;
       const pMlEl = document.getElementById("pMl" + pumpNum);
@@ -1225,16 +1675,13 @@
       const vessel = document.getElementById("recVessel").value;
       const isShot = vessel === "KIELISZEK";
       document.getElementById("shotSizeBox").classList.toggle("visible", isShot);
-
       for (let i = 1; i <= 6; i++) {
         const box = document.getElementById("boxPump" + i);
         if (box) {
           box.style.display = isShot && (i - 1) !== activeShotPumpIndex ? "none" : "block";
         }
       }
-      if (isShot) {
-        syncShotFromMl();
-      }
+      if (isShot) syncShotFromMl();
     }
 
     function showToast(msg) {
@@ -1249,32 +1696,33 @@
     function switchTab(tabName, btn) {
       document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-
-      const targetSection = document.getElementById("tab-" + tabName);
-      if (targetSection) targetSection.classList.add("active");
-
+      const sec = document.getElementById("tab-" + tabName);
+      if (sec) sec.classList.add("active");
       const targetBtn = btn || document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
       if (targetBtn) targetBtn.classList.add("active");
+    }
+
+    function getRecipeMlList(times) {
+      return (times || [0, 0, 0, 0, 0, 0]).map((t, idx) => msToMlPump(idx, t));
     }
 
     function renderDrinks() {
       const grid = document.getElementById("drinksGrid");
       if (!grid) return;
-
       grid.innerHTML = "";
       const all = [...defaultRecipes, ...customRecipes];
 
       all.forEach((rec) => {
         const isShot = rec.vessel === "KIELISZEK";
         const times = rec.times || [0, 0, 0, 0, 0, 0];
-        const maxTime = Math.max(...times, 1);
-        const totalMl = times.reduce((acc, t) => acc + msToMl(t), 0);
+        const mls = getRecipeMlList(times);
+        const maxMs = Math.max(...times, 1);
+        const totalMl = mls.reduce((a, b) => a + b, 0);
 
         const card = document.createElement("div");
         card.className = "drink-card" + (isShot ? " is-shot" : "");
 
         const headerInfo = document.createElement("div");
-
         const topRow = document.createElement("div");
         topRow.className = "card-top";
 
@@ -1302,20 +1750,18 @@
 
             const ingLabel = document.createElement("span");
             ingLabel.className = "ing-name";
-            ingLabel.title = `Pompka ${idx + 1}: ${pumpNames[idx]}`;
             ingLabel.textContent = pumpNames[idx] || `P${idx + 1}`;
 
             const track = document.createElement("div");
             track.className = "bar-track";
-
             const fill = document.createElement("div");
             fill.className = "bar-fill";
-            fill.style.width = Math.max(12, Math.round((t / maxTime) * 100)) + "%";
+            fill.style.width = Math.max(12, Math.round((t / maxMs) * 100)) + "%";
             track.appendChild(fill);
 
             const val = document.createElement("span");
             val.className = "ml-val";
-            val.textContent = `${msToMl(t)} ml (${(t / 1000).toFixed(1)}s)`;
+            val.textContent = `${mls[idx]} ml (${(t / 1000).toFixed(1)}s)`;
 
             row.appendChild(ingLabel);
             row.appendChild(track);
@@ -1342,7 +1788,7 @@
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "btn-del";
-          delBtn.textContent = "Usuń przepis";
+          delBtn.textContent = "🔒 Usuń przepis";
           delBtn.addEventListener("click", () => deleteRecipe(rec.id));
           actionsDiv.appendChild(delBtn);
         }
@@ -1353,60 +1799,184 @@
       });
     }
 
-    function orderDrink(rec) {
-      const totalMl = (rec.times || []).reduce((acc, t) => acc + msToMl(t), 0);
-      document.getElementById("statusEmoji").textContent = rec.vessel === "KIELISZEK" ? "🥂" : "🍹";
-      document.getElementById("statusTitle").textContent = `Zlecono: ${rec.name} (${totalMl} ml)`;
-      document.getElementById("statusDesc").textContent = `Wymagane naczynie: ${rec.vessel} • Sprawdzanie czujników...`;
-      showToast(`🚀 Wysłano: ${rec.name} (${totalMl} ml)`);
+    function getGuestName() {
+      const raw = (document.getElementById("guestNameInput")?.value || "").trim();
+      try { localStorage.setItem("barman_guest_name", raw); } catch (e) {}
+      return raw || "Gość";
+    }
 
-      const payload = {
+    function orderDrink(rec) {
+      const guest = getGuestName();
+      const times = rec.times || [0, 0, 0, 0, 0, 0];
+      const mls = getRecipeMlList(times);
+      const totalMl = mls.reduce((a, b) => a + b, 0);
+
+      const lowBottles = [];
+      mls.forEach((ml, idx) => {
+        if (ml > 0 && bottleRemMl[idx] < ml) {
+          lowBottles.push(`${pumpNames[idx]} (${bottleRemMl[idx]} ml)`);
+        }
+      });
+      if (lowBottles.length > 0) {
+        showToast(`⚠️ Za mało płynu w butelce: ${lowBottles.join(", ")}`);
+      }
+
+      const banner = document.getElementById("statusBanner");
+      if (banner) banner.classList.remove("stopped");
+      document.getElementById("statusEmoji").textContent = rec.vessel === "KIELISZEK" ? "🥂" : "🍹";
+      document.getElementById("statusTitle").textContent = `${guest} → ${rec.name} (${totalMl} ml)`;
+      document.getElementById("statusDesc").textContent = `Naczynie: ${rec.vessel} • Dodano do kolejki`;
+      showToast(`🚀 Kolejka: ${guest} — ${rec.name}`);
+
+      const orderItem = {
+        id: "ord_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        gosc: guest,
         nazwa: rec.name,
         naczynie: rec.vessel,
         objetoscMl: totalMl,
-        t1: rec.times[0] || 0,
-        t2: rec.times[1] || 0,
-        t3: rec.times[2] || 0,
-        t4: rec.times[3] || 0,
-        t5: rec.times[4] || 0,
-        t6: rec.times[5] || 0,
+        mlSkadnikow: mls,
+        t1: times[0] || 0,
+        t2: times[1] || 0,
+        t3: times[2] || 0,
+        t4: times[3] || 0,
+        t5: times[4] || 0,
+        t6: times[5] || 0,
+        akcja: "START",
         wykonano: false,
         timestamp: Date.now()
       };
 
+      orderQueue.push(orderItem);
+      renderQueue();
+
+      mls.forEach((ml, idx) => {
+        if (ml > 0) {
+          bottleRemMl[idx] = Math.max(0, (bottleRemMl[idx] ?? bottleMaxMl[idx]) - ml);
+        }
+      });
+      renderBottlesStrip();
+
       if (typeof window.onOrderHook === "function") {
-        window.onOrderHook(payload);
+        window.onOrderHook(orderItem, orderQueue, bottleRemMl);
       } else {
         const now = new Date();
         historyLogs.push({
+          gosc: guest,
           nazwa: rec.name,
           naczynie: rec.vessel,
           ml: totalMl,
+          mlSkadnikow: mls,
           data: now.toISOString().slice(0, 10),
           godzina: now.toTimeString().slice(0, 5),
-          status: "OK (Demo)"
+          status: "OK"
         });
-        try {
-          localStorage.setItem("barman_history", JSON.stringify(historyLogs));
-        } catch (e) {}
+        setTimeout(() => {
+          orderQueue = orderQueue.filter((q) => q.id !== orderItem.id);
+          renderQueue();
+          persistState();
+        }, 1500);
         renderStats();
       }
+
+      persistState();
+    }
+
+    function emergencyStop() {
+      const banner = document.getElementById("statusBanner");
+      if (banner) banner.classList.add("stopped");
+      document.getElementById("statusEmoji").textContent = "🛑";
+      document.getElementById("statusTitle").textContent = "STOP AWARYJNY WYSŁANY";
+      document.getElementById("statusDesc").textContent = "Wysłano sygnał zatrzymania pomp do zlecenia / Arduino";
+      showToast("🛑 Wysłano sygnał STOP AWARYJNY!");
+
+      const stopPayload = {
+        akcja: "STOP",
+        t1: 0, t2: 0, t3: 0, t4: 0, t5: 0, t6: 0,
+        wykonano: true,
+        timestamp: Date.now()
+      };
+
+      if (typeof window.onStopHook === "function") {
+        window.onStopHook(stopPayload);
+      } else if (typeof window.onOrderHook === "function") {
+        window.onOrderHook(stopPayload, orderQueue, bottleRemMl);
+      }
+    }
+
+    function surpriseMe() {
+      const all = [...defaultRecipes, ...customRecipes];
+      if (all.length > 0 && Math.random() < 0.65) {
+        const pick = all[Math.floor(Math.random() * all.length)];
+        showToast(`🎲 Wylosowano: ${pick.name}`);
+        orderDrink(pick);
+        return;
+      }
+
+      const chosenPumps = [];
+      for (let i = 0; i < 5; i++) {
+        if (Math.random() < 0.5) chosenPumps.push(i);
+      }
+      if (chosenPumps.length === 0) chosenPumps.push(0, 1);
+
+      const times = [0, 0, 0, 0, 0, 0];
+      const randomMls = [20, 30, 40, 50, 60];
+      chosenPumps.forEach((idx) => {
+        const ml = randomMls[Math.floor(Math.random() * randomMls.length)];
+        times[idx] = mlToMsPump(idx, ml);
+      });
+
+      const mixName = "Mix " + chosenPumps.map((i) => pumpNames[i].slice(0, 4)).join("+");
+      const randomRec = { name: mixName.slice(0, 15), vessel: "SZKLANKA", times };
+      showToast(`🎲 Losowy mix: ${randomRec.name}`);
+      orderDrink(randomRec);
+    }
+
+    function renderQueue() {
+      const list = document.getElementById("queueList");
+      const lbl = document.getElementById("queueCountLbl");
+      if (!list || !lbl) return;
+
+      lbl.textContent = `${orderQueue.length} w kolejce`;
+      if (!orderQueue.length) {
+        list.innerHTML = `<span style="font-size:0.8rem; color:var(--muted);">Brak oczekujących zamówień</span>`;
+        return;
+      }
+
+      list.innerHTML = orderQueue
+        .map((item, idx) => {
+          const isFirst = idx === 0;
+          return `
+            <div class="queue-chip ${isFirst ? "active-order" : ""}">
+              <span>${isFirst ? "🔥 Teraz:" : `#${idx + 1}`} <strong>${escapeHtml(item.gosc || "Gość")}</strong> — ${escapeHtml(item.nazwa)} (${item.objetoscMl || 0} ml)</span>
+              <button type="button" title="Usuń z kolejki" onclick="removeFromQueue('${item.id}')">✕</button>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function removeFromQueue(id) {
+      if (!ensureAdminAccess("usunięcie z kolejki")) return;
+      orderQueue = orderQueue.filter((q) => q.id !== id);
+      renderQueue();
+      persistState();
+      if (typeof window.onQueueSyncHook === "function") window.onQueueSyncHook(orderQueue);
+      showToast("Usunięto pozycję z kolejki");
     }
 
     function addCustomRecipe() {
       const nameInput = document.getElementById("recName");
       const vessel = document.getElementById("recVessel").value;
       const name = nameInput.value.trim();
-
-      let times = [0, 0, 0, 0, 0, 0];
+      const times = [0, 0, 0, 0, 0, 0];
 
       if (vessel === "KIELISZEK") {
         const shotMl = Math.max(0, parseInt(document.getElementById("shotMl").value, 10) || 0);
-        times[activeShotPumpIndex] = mlToMs(shotMl);
+        times[activeShotPumpIndex] = mlToMsPump(activeShotPumpIndex, shotMl);
       } else {
         for (let i = 1; i <= 6; i++) {
           const ml = Math.max(0, parseInt(document.getElementById("pMl" + i).value, 10) || 0);
-          times[i - 1] = mlToMs(ml);
+          times[i - 1] = mlToMsPump(i - 1, ml);
         }
       }
 
@@ -1421,15 +1991,12 @@
       }
 
       const newRec = { name, vessel, times };
-
       if (typeof window.onAddRecipeHook === "function") {
         window.onAddRecipeHook(newRec);
       } else {
         newRec.id = "loc_" + Date.now();
         customRecipes.push(newRec);
-        try {
-          localStorage.setItem("barman_recipes", JSON.stringify(customRecipes));
-        } catch (e) {}
+        persistState();
         renderDrinks();
       }
 
@@ -1444,13 +2011,12 @@
     }
 
     function deleteRecipe(id) {
+      if (!ensureAdminAccess("usunięcie przepisu")) return;
       if (typeof window.onDeleteRecipeHook === "function") {
         window.onDeleteRecipeHook(id);
       } else {
         customRecipes = customRecipes.filter((r) => r.id !== id);
-        try {
-          localStorage.setItem("barman_recipes", JSON.stringify(customRecipes));
-        } catch (e) {}
+        persistState();
         renderDrinks();
       }
       showToast("🗑️ Usunięto przepis");
@@ -1468,10 +2034,37 @@
       document.getElementById("statDrinks").textContent = drinksCount;
       document.getElementById("statShots").textContent = shotsCount;
 
+      const drinkCounts = {};
+      const ingMlTotals = [0, 0, 0, 0, 0, 0];
+
+      okLogs.forEach((item) => {
+        const key = item.nazwa || "Nieznany";
+        drinkCounts[key] = (drinkCounts[key] || 0) + 1;
+        if (Array.isArray(item.mlSkadnikow)) {
+          item.mlSkadnikow.forEach((ml, idx) => {
+            ingMlTotals[idx] += Number(ml) || 0;
+          });
+        }
+      });
+
+      const topDrinksEl = document.getElementById("topDrinksList");
+      const sortedDrinks = Object.entries(drinkCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      topDrinksEl.innerHTML = sortedDrinks.length
+        ? sortedDrinks.map(([n, c], i) => `<li><span>#${i + 1} ${escapeHtml(n)}</span><strong>${c}x</strong></li>`).join("")
+        : `<li><span>Brak danych</span><span>0</span></li>`;
+
+      const topIngEl = document.getElementById("topIngredientsList");
+      const sortedIng = pumpNames
+        .map((name, idx) => ({ name, ml: ingMlTotals[idx] || 0 }))
+        .sort((a, b) => b.ml - a.ml);
+      topIngEl.innerHTML = sortedIng.some((x) => x.ml > 0)
+        ? sortedIng.map((x) => `<li><span>${escapeHtml(x.name)}</span><strong>${x.ml} ml</strong></li>`).join("")
+        : `<li><span>Brak danych</span><span>0 ml</span></li>`;
+
       const list = document.getElementById("historyList");
       if (!list) return;
 
-      if (historyLogs.length === 0) {
+      if (!historyLogs.length) {
         list.innerHTML = "<li><span>Brak zapisanych nalewań</span><span>-</span></li>";
         return;
       }
@@ -1484,15 +2077,28 @@
           const isShot = item.naczynie === "KIELISZEK";
           const typ = isShot ? "Szot" : "Drink";
           const mlText = item.ml ? ` • ${item.ml} ml` : "";
+          const whoText = item.gosc ? ` (${escapeHtml(item.gosc)})` : "";
           return `<li>
             <div>
-              <strong>${escapeHtml(item.nazwa)}</strong>
+              <strong>${escapeHtml(item.nazwa)}</strong>${whoText}
               <span class="hist-tag ${isShot ? "shot" : ""}">${typ}${mlText}</span>
             </div>
             <span style="color:var(--muted); font-size:0.78rem;">${item.data || ""} ${item.godzina || ""} • ${item.status || "OK"}</span>
           </li>`;
         })
         .join("");
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem("barman_pump_names", JSON.stringify(pumpNames));
+        localStorage.setItem("barman_cal_100ml", JSON.stringify(pumpCalMs100));
+        localStorage.setItem("barman_bottle_max", JSON.stringify(bottleMaxMl));
+        localStorage.setItem("barman_bottle_rem", JSON.stringify(bottleRemMl));
+        localStorage.setItem("barman_recipes", JSON.stringify(customRecipes));
+        localStorage.setItem("barman_queue", JSON.stringify(orderQueue));
+        localStorage.setItem("barman_history", JSON.stringify(historyLogs));
+      } catch (e) {}
     }
 
     function escapeHtml(str) {
@@ -1509,16 +2115,22 @@
 
     try {
       const savedTheme = localStorage.getItem("barman_theme");
-      if (savedTheme && ["tropical", "sunset", "cyber"].includes(savedTheme)) {
+      if (savedTheme && THEME_META[savedTheme]) {
         setTheme(savedTheme);
+      } else {
+        setTheme("tropical");
       }
-    } catch (e) {}
+    } catch (e) {
+      setTheme("tropical");
+    }
 
-    renderIngredientsStrip();
-    buildPumpNamesEditor();
+    updateAdminButton();
+    renderBottlesStrip();
+    buildPumpConfigEditor();
     buildPumpInputs();
     populateShotPumpSelect();
     toggleShotUI();
+    renderQueue();
     renderDrinks();
     renderStats();
   </script>
@@ -1554,22 +2166,69 @@
         badge.classList.add("online");
         connText.textContent = "Firebase Online";
 
-        window.onOrderHook = (payload) => set(ref(db, "zlecenie"), payload);
+        window.onOrderHook = (payload, queue, remBottles) => {
+          set(ref(db, "zlecenie"), payload);
+          set(ref(db, "kolejka"), queue);
+          set(ref(db, "butelkiStanMl"), remBottles);
+        };
+        window.onStopHook = (stopPayload) => set(ref(db, "zlecenie"), stopPayload);
+        window.onQueueSyncHook = (queue) => set(ref(db, "kolejka"), queue);
         window.onAddRecipeHook = (newRec) => push(ref(db, "receptury"), newRec);
         window.onDeleteRecipeHook = (id) => remove(ref(db, `receptury/${id}`));
-        window.onSavePumpNamesHook = (names) => set(ref(db, "skladniki"), names);
+        window.onSaveConfigHook = (cfg) => {
+          set(ref(db, "skladniki"), cfg.skladniki);
+          set(ref(db, "kalibracja100ml"), cfg.kalibracja100ml);
+          set(ref(db, "butelkiStanMl"), cfg.butelkiStanMl);
+          set(ref(db, "butelkiMaxMl"), cfg.butelkiMaxMl);
+        };
 
         onValue(ref(db, "skladniki"), (snap) => {
           const data = snap.val();
           if (Array.isArray(data) && data.length === 6) {
             pumpNames = data.map((n, i) => String(n || "").trim() || defaultPumpNames[i]);
-            renderIngredientsStrip();
-            buildPumpNamesEditor();
+            renderBottlesStrip();
+            buildPumpConfigEditor();
             buildPumpInputs();
             populateShotPumpSelect();
             toggleShotUI();
             renderDrinks();
+            renderStats();
           }
+        });
+
+        onValue(ref(db, "kalibracja100ml"), (snap) => {
+          const data = snap.val();
+          if (Array.isArray(data) && data.length === 6) {
+            pumpCalMs100 = data.map((v) => Math.max(200, parseInt(v, 10) || DEFAULT_MS_PER_100ML));
+            buildPumpConfigEditor();
+            populateShotPumpSelect();
+            renderDrinks();
+          }
+        });
+
+        onValue(ref(db, "butelkiMaxMl"), (snap) => {
+          const data = snap.val();
+          if (Array.isArray(data) && data.length === 6) {
+            bottleMaxMl = data.map((v) => Math.max(50, parseInt(v, 10) || DEFAULT_BOTTLE_ML));
+            renderBottlesStrip();
+            buildPumpConfigEditor();
+          }
+        });
+
+        onValue(ref(db, "butelkiStanMl"), (snap) => {
+          const data = snap.val();
+          if (Array.isArray(data) && data.length === 6) {
+            bottleRemMl = data.map((v, i) => Math.max(0, parseInt(v, 10) ?? bottleMaxMl[i]));
+            renderBottlesStrip();
+            buildPumpConfigEditor();
+            buildPumpInputs();
+          }
+        });
+
+        onValue(ref(db, "kolejka"), (snap) => {
+          const data = snap.val();
+          orderQueue = Array.isArray(data) ? data : (data ? Object.values(data) : []);
+          renderQueue();
         });
 
         onValue(ref(db, "receptury"), (snap) => {
